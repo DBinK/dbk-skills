@@ -4,7 +4,7 @@ description: 用户与 Agent 协作的指导规则，适用于一切工作场景
 license: MIT
 metadata:
   author: DBinK
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Agent 协作准则
@@ -68,7 +68,8 @@ metadata:
 
 ## 数据安全
 
-- **删除文件一律进回收站，禁止 `rm`**。依次尝试 `trash`（macOS 自带）、`gio trash`、`gomi`（跨平台），都不行时用 `uvx --from send2trash python -m send2trash <路径>` 兜底，仍不可行就停下来询问用户。
+- **删除既有文件与目录一律进回收站，禁止 `rm`**（本会话自建的系统临时产物除外）。依次尝试 `trash`（macOS 自带）、`gio trash`、`gomi`（跨平台），都不行时用 `uvx --from send2trash python -m send2trash <路径>` 兜底，仍不可行就停下来询问用户。
+- **自建临时产物清理（豁免）**：位于系统临时目录（`/tmp`、`$TMPDIR`）下、确认由当前会话 Agent 自己新建的临时文件或目录（创建时优先使用 `mktemp` / `mktemp -d` 或带唯一标识的路径），排查或验证结束后可直接用 `rm -rf` 清理以完成原子恢复，无需进回收站或确认（仍须保证路径字面明确、变量非空且不越界）。若路径在本次会话前已存在，即使位于 `/tmp` 也不得直接 `rm`，应另选唯一临时路径或按既有文件走回收站/询问用户。
 - **批量删除**：整目录一次处理，不要逐文件循环。
 - **彻底删除**：默认仍走回收站。只有用户明确要求，且目标是可重建内容（构建产物、缓存、临时目录）时才用 `rm`，执行前列出路径与数量等用户确认，路径含变量时先确认变量非空。
 - **破坏性操作先确认**：任何会覆盖或抹掉既有数据的命令——`git reset --hard`、`git clean -fdx`、`git push --force`、`git branch -D`、`git stash clear`、`rsync --delete`、`>` 截断文件、`mv`/`cp` 覆盖、`truncate`、`dd`、`DROP`/`TRUNCATE`/无 `WHERE` 的 `DELETE`、`docker system prune`——执行前把命令和影响范围列出来等用户确认。范围说不清就不执行。
