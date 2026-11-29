@@ -4,11 +4,12 @@
   "groupings": [
     {
       "title": "Base",
-      "description": "协作硬规则、文档文风与 Skill 开发元技能。",
+      "description": "协作硬规则、文档文风、行为模式与 Skill 开发元技能。",
       "skills": [
         "dbk-agent-rules",
         "dbk-skill-dev",
-        "dbk-doc-style"
+        "dbk-doc-style",
+        "dbk-boost"
       ]
     },
     {

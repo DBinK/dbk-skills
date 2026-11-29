@@ -18,7 +18,7 @@
 
 ```
 skills/
-├── base/            # 协作硬规则与元技能
+├── base/            # 协作硬规则、行为模式与元技能
 ├── languages/       # 语言栈约定
 └── git-workflow/    # git / PR 工作流
 ```

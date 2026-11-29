@@ -38,6 +38,7 @@
 | `base/` | [`dbk-agent-rules`](skills/base/dbk-agent-rules/) | Agent 协作准则：中文回答、咨询/改动边界、git 操作熔断、命名只推荐 |
 | | [`dbk-skill-dev`](skills/base/dbk-skill-dev/) | Skill 全生命周期开发：创建、迭代、触发优化与评估 |
 | | [`dbk-doc-style`](skills/base/dbk-doc-style/) | 项目文档文风检查与生成：中英文规范、去冗余、读者边界 |
+| | [`dbk-boost`](skills/base/dbk-boost/) | 劲儿大模式（仅手动触发）：解除 token 预算心理约束，最大投入深度干活，压缩后不失效 |
 | `languages/` | [`dbk-python-style`](skills/languages/dbk-python-style/) | Python 约定：uv、3.10+ 基线、类型注解风格、pathlib、rich/loguru |
 | | [`dbk-rust-gates`](skills/languages/dbk-rust-gates/) | Rust 门禁：commit 前 fmt + clippy --fix，push 前最小受影响 test，影响不明时扩大范围 |
 | `git-workflow/` | [`dbk-git-worktree`](skills/git-workflow/dbk-git-worktree/) | worktree 创建流程：分支名建议 → 确认 → `.worktrees/` 落位 |

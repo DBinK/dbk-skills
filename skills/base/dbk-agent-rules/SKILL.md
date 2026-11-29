@@ -77,6 +77,7 @@ metadata:
 
 | 场景                          | 技能                    |
 | ----------------------------- | ----------------------- |
+| 用户显式启用劲儿大模式（boost/放开了整）| `dbk-boost`      |
 | 写/改文档、PR 描述            | `dbk-doc-style`         |
 | 创建、修改、迭代 skill        | `dbk-skill-dev`         |
 | 写/改 Python 代码             | `dbk-python-style`      |

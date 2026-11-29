@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，条目按日期组织（个人项目，暂不采用版本号）。
 
+## 2026-11-29
+
+### Added
+
+- 新增 `dbk-boost`（`base/` 分类）：仅显式调用的劲儿大模式（点名 dbk-boost 或明确要求进入 boost 模式触发，不自动激活），解除模型对 token 预算的心理约束，禁止以省调用为目的跳过验证，上下文压缩后模式仍生效。
+
 ## 2026-11-05
 
 ### Changed
