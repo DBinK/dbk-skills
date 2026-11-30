@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 cargo 工具链（含 rustfmt、clippy 组件，需用 rustup component add rustfmt clippy 安装）；同时需要 git
 metadata:
   author: DBinK
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Rust 提交/推送门禁
@@ -28,6 +28,13 @@ commit 前检查 `git status --porcelain --untracked-files=all`，包含已暂�
 测试夹具、快照、生成器输入、`.cargo/`、工具链或构建配置虽非 `.rs`，只要影响 Rust 构建或测试也需纳入。只有确认整个范围均不影响 Rust 的纯文档等改动，才跳过全部门禁。
 
 ## 门禁
+
+### commit / push 前：拦截本地路径 `[patch]` 误提交
+
+只要变更涉及 `Cargo.toml`（含 workspace 根与子 crate）或 `.cargo/config.toml`，commit 和 push 前必须检查是否存在指向本地文件系统路径（`path = "..."`）的 `[patch.*]` 段（特别是绝对路径或指向外部仓库/worktree 的路径）。
+
+- **命中时立即阻断 commit / push**，列出命中的文件与条目，提醒用户移除临时 `[patch]`、切回正式 `rev`/`tag` 并刷新 `Cargo.lock`。
+- 仅当用户明确确认需要提交（例如刻意保留的仓库内相对路径 patch）时才放行。
 
 ### commit 前：fmt + clippy --fix（仅当改动含 `*.rs` 源码）
 
@@ -95,7 +102,7 @@ cargo test --workspace --all-features
 
 ## 执行规则
 
-1. 先做第 0 步判定。不影响 Rust 时跳过门禁，否则按 fmt → clippy --fix →（用户要求 commit）→ 受影响测试 →（用户要求 push）的顺序执行，被条件跳过的步骤直接略过。
+1. 先做第 0 步判定。不影响 Rust 时跳过门禁，否则按 本地 `[patch]` 拦截检查 → fmt → clippy --fix →（用户要求 commit）→ 受影响测试 →（用户要求 push）的顺序执行，被条件跳过的步骤直接略过。
 2. `clippy --fix` 会自动改代码：改完后**重新过目 diff 再提交**，确认它没把语义改坏。
 3. 任何一步失败就停下：修复后从头重跑该步，**不要带病提交**；修不了就把报错原样汇报给用户。
 4. 测试通过、用户已明确要求后才能实际执行 commit / push。

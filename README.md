@@ -41,7 +41,8 @@
 | | [`dbk-doc-style`](skills/base/dbk-doc-style/) | 项目文档文风检查与生成：中英文规范、去冗余、读者边界 |
 | | [`dbk-boost`](skills/base/dbk-boost/) | 劲儿大模式（仅手动触发）：解除 token 预算心理约束，最大投入深度干活，压缩后不失效 |
 | `languages/` | [`dbk-python-style`](skills/languages/dbk-python-style/) | Python 约定：uv、3.10+ 基线、类型注解风格、pathlib、rich/loguru |
-| | [`dbk-rust-gates`](skills/languages/dbk-rust-gates/) | Rust 门禁：commit 前 fmt + clippy --fix，push 前最小受影响 test，影响不明时扩大范围 |
+| | [`dbk-rust-dev`](skills/languages/dbk-rust-dev/) | Rust 开发约定：多仓库私有依赖本地 `[patch]` 快速联调、URL/多 crate 覆盖与收尾 |
+| | [`dbk-rust-gates`](skills/languages/dbk-rust-gates/) | Rust 门禁：防误提交本地 `[patch]`，commit 前 fmt + clippy --fix，push 前最小受影响 test，影响不明时扩大范围 |
 | `git-workflow/` | [`dbk-git-worktree`](skills/git-workflow/dbk-git-worktree/) | worktree 创建流程：分支名建议 → 确认 → `.worktrees/` 落位 |
 | | [`dbk-upstream-conflict`](skills/git-workflow/dbk-upstream-conflict/) | 上游合并：主动拉取上游主分支合并到当前分支。冲突处理保留本分支功能、Cargo.lock 重建 |
 | | [`dbk-pr-feedback`](skills/git-workflow/dbk-pr-feedback/) | 评审意见评估（默认本分支 PR 未处理意见，支持指定 PR 或上下文意见）：逐条核实 → 写 `notes/review`（输出绝对路径）→ 定夺后分流 |

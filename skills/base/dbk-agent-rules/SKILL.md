@@ -4,7 +4,7 @@ description: 用户与 Agent 协作的指导规则，适用于一切工作场景
 license: MIT
 metadata:
   author: DBinK
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Agent 协作准则
@@ -86,6 +86,7 @@ metadata:
 | 写/改文档、PR 描述            | `dbk-doc-style`         |
 | 创建、修改、迭代 skill        | `dbk-skill-dev`         |
 | 写/改 Python 代码             | `dbk-python-style`      |
+| 写/改 Rust 代码、多仓本地 `[patch]` 联调 | `dbk-rust-dev` |
 | Rust 项目里要 commit/push     | `dbk-rust-gates`        |
 | 创建 worktree、开分支并行开发 | `dbk-git-worktree`      |
 | 同步上游主分支、合并冲突      | `dbk-upstream-conflict` |
