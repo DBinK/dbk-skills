@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 git；Cargo.lock 重建需 cargo 工具链
 metadata:
   author: DBinK
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # 上游合并冲突处理
@@ -20,9 +20,16 @@ metadata:
 用户只丢来一个技能名、没写别的，就按下面的默认动作走：把上游主分支的最新变更合并进当前分支。
 
 1. **看工作区状态**：`git status`。有未提交改动先停下问用户，别把无关改动混进这次合并。
-2. **确认上游 remote 和主分支名**：默认 remote `origin`、分支 `main`；项目用 `upstream` remote 或 `master` 时按实际取。拿不准就用 `git remote -v` 看有哪些 remote，别照默认硬套。
-3. **拉最新**：`git fetch <remote> <main> --no-tags`。
-4. **合并**：`git merge <remote>/<main>`（遵循 merge 优先，不用 rebase）。
+2. **检查 Stack PR 并确认合并目标**：
+   - 默认上游 remote 为 `origin`、主分支为 `main`（项目用 `upstream` 或 `master` 时按实际取，拿不准用 `git remote -v` 确认）。
+   - **先查当前分支是否处于 Stack PR**：若环境可用 `gh`，先运行 `gh pr view --json baseRefName,number,url` 检查当前分支关联 PR 的 `baseRefName`：
+     - **未关联 PR，或 `baseRefName` 就是主分支（`main`/`master`）** → 按默认目标合并 `<remote>/<main>`。
+     - **`baseRefName` 不是主分支（命中 Stack PR）** → 切勿直接跨级合并 `<remote>/<main>`，先查父分支 `baseRefName` 对应的 PR 状态（`gh pr view <baseRefName> --json state,mergedAt`）：
+       - 父 PR **仍未合入主分支（OPEN）**：本次同步的上游目标应为 `<remote>/<baseRefName>`，先向用户说明检测到的 Stack 关系并确认是否合并 `<remote>/<baseRefName>`。
+       - 父 PR **已合入主分支（MERGED）**：停下来汇报该情况，提醒用户先将当前 PR 的 base 切回 `main`，并确认后续合并方式（注意：若父 PR 为 squash merge，直接合并 `main` 可能产生历史分叉或假冲突）。
+   - 无 `gh` CLI 或离线无法查询时，按默认 `<remote>/<main>` 处理；若本地分支明显呈阶梯依赖，先停下向用户确认目标分支。
+3. **拉最新**：`git fetch <remote> <target-branch> --no-tags`。
+4. **合并**：`git merge <remote>/<target-branch>`（遵循 merge 优先，不用 rebase）。
 5. **看结果**：无冲突则合并自动完成；有冲突转下文的冲突处理规则。
 
 主动调用本身即视为对本轮 fetch + merge 的授权。push 不在范围内，需要用户另外明说。

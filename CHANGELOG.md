@@ -9,6 +9,12 @@
 ### Added
 
 - 新增 `dbk-boost`（`base/` 分类）：仅显式调用的劲儿大模式（仅通过提示词/斜杠命令 /dbk-boost 显式调用，不自动触发），解除模型对 token 预算的心理约束，禁止以省调用为目的跳过验证，上下文压缩后模式仍生效。
+## 2026-12-01
+
+### Changed
+
+- `dbk-upstream-conflict` 升级至 `0.4.0`：在主动合并前新增 **Stack PR 前置检查**——通过 `gh pr view` 检查当前分支关联 PR 的 `baseRefName`；若命中 Stack PR（base 非主分支），先核实父 PR 状态（OPEN 时合并 `<remote>/<baseRefName>`，MERGED 时停下提醒切回 `main` 并警惕 squash merge 假冲突），避免直接跨级合并 `main` 破坏堆叠分支。
+
 ## 2026-11-30
 
 ### Added
