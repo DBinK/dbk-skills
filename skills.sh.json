@@ -28,6 +28,7 @@
       "skills": [
         "dbk-git-worktree",
         "dbk-upstream-conflict",
+        "dbk-pr-inbox",
         "dbk-pr-feedback",
         "dbk-diff-simplify",
         "dbk-pr-execute-reply",

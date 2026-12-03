@@ -4,7 +4,7 @@ description: 用户与 Agent 协作的指导规则，适用于一切工作场景
 license: MIT
 metadata:
   author: DBinK
-  version: "0.7.0"
+  version: "0.7.1"
 ---
 
 # Agent 协作准则
@@ -92,6 +92,7 @@ metadata:
 | Rust 项目里要 commit/push     | `dbk-rust-gates`        |
 | 创建 worktree、开分支并行开发 | `dbk-git-worktree`      |
 | 同步上游主分支、合并冲突      | `dbk-upstream-conflict` |
+| 盘点待我评审的 PR 和我提交的 PR 上待处理的意见 | `dbk-pr-inbox` |
 | 评估 PR 或上下文中的评审意见  | `dbk-pr-feedback`       |
 | 执行评审修复并提交回复（显式）| `dbk-pr-execute-reply`  |
 | 提交已改好的评审修复并回复（显式）| `dbk-pr-commit-reply` |

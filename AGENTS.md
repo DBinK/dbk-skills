@@ -58,30 +58,18 @@ skills/
    ```
 
    没有条件安装时，对照 specification 手工复核 frontmatter 约束。
-2. **本地接入**：两种方式任选：
-
-   ```bash
-   # 方式一：用 skills CLI 从本地路径安装
-   npx skills add ./skills -g        # 或指定单个 skill 目录
-   ```
-
-   或
-
-   ```bash
-   # 方式二：符号链接到发现路径，改动能即时生效
-   ln -s ../../skills/<分类>/<skill名> .agents/skills/<skill名>
-   ```
-
-   新会话中确认 skill 能被发现。
+2. **本地接入**：`.agents/skills/` 只保留开发本仓库 Skill 所需的符号链接。仅在用户明确要求时创建链接。新增 Skill 或验证 Skill 能否被发现时，默认不创建链接。验证时通过客户端显式加载目标 Skill 路径。
 
 3. **触发实测**：用 `evals/trigger-queries.json` 里的正负例查询做无头运行，检查目标 skill 是否被加载。查询集是可选产物，默认跟随仓库现状：有就按下面跑实测，没有就提醒用户"可以建一套查询集来实测触发率"，不要主动补建，也不要跳过验证直接宣称改好了。
 
-   仓库里带了示例脚本 `skills/base/dbk-skill-dev/scripts/run_trigger_eval.py`，以 pi 为例：
+   已在客户端配置的 Skill，可用仓库脚本 `skills/base/dbk-skill-dev/scripts/run_trigger_eval.py` 实测。脚本在空目录启动 pi，不读取本仓库的 `.agents/skills/`。
 
    ```bash
    uv run skills/base/dbk-skill-dev/scripts/run_trigger_eval.py \
      skills/<分类>/<skill名>/evals/trigger-queries.json <skill名> --runs 1
    ```
+
+   测试尚未接入的 Skill 时，用 `pi --skill "$skill_path"` 提供 `SKILL.md` 的绝对路径，再分别输入正例和负例。
 
    脚本要求 Python 3.10+：`uv run` 会按脚本内的 PEP 723 元数据自动挑解释器，也可以直接用任意 3.10+ 的 `python3` 执行。
 
@@ -98,6 +86,6 @@ skills/
 ## 注意
 
 - 本仓库全是文本文件，没有 LSP 兜底。**修改任何文件后，必须手动检查所有相关引用是否同步更新**：
-  - skill 新增/改名/移动/删除时，`README.md` 分类表、安装命令、`skills.sh.json` 分组、`skills/base/dbk-agent-rules/SKILL.md` 的「相关技能路由」表、`.agents/skills/` 符号链接、`AGENTS.md` 中的路径都要跟着改。
+  - 新增、改名、移动或删除 Skill 时，同步更新 `README.md`、`skills.sh.json`、`skills/base/dbk-agent-rules/SKILL.md` 的「相关技能路由」表和 `AGENTS.md` 中受影响的条目。
   - **版本号 bump 与 `CHANGELOG.md` 联动**：修改技能后按变更性质更新 frontmatter 的 `metadata.version`（新增 `0.1.0`、影响行为的变更 bump minor、纯格式/微调 bump patch），并同步按 Keep a Changelog 格式更新 [`CHANGELOG.md`](CHANGELOG.md)（按当天日期归档）。
 - 所有改动只修改文件，add/commit/push 由用户决定。

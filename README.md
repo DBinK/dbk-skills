@@ -45,6 +45,7 @@
 | | [`dbk-rust-gates`](skills/languages/dbk-rust-gates/) | Rust 门禁：防误提交本地 `[patch]`，commit 前 fmt + clippy --fix，push 前最小受影响 test，影响不明时扩大范围 |
 | `git-workflow/` | [`dbk-git-worktree`](skills/git-workflow/dbk-git-worktree/) | worktree 创建流程：分支名建议 → 确认 → `.worktrees/` 落位 |
 | | [`dbk-upstream-conflict`](skills/git-workflow/dbk-upstream-conflict/) | 上游合并：主动拉取上游主分支合并到当前分支。冲突处理保留本分支功能、Cargo.lock 重建 |
+| | [`dbk-pr-inbox`](skills/git-workflow/dbk-pr-inbox/) | 盘点待我评审的 PR 和我提交的 PR 上待处理的意见，附直达链接 |
 | | [`dbk-pr-feedback`](skills/git-workflow/dbk-pr-feedback/) | 评审意见评估（默认本分支 PR 未处理意见，支持指定 PR 或上下文意见）：逐条核实 → 写 `notes/review`（输出绝对路径）→ 定夺后分流 |
 | | [`dbk-diff-simplify`](skills/git-workflow/dbk-diff-simplify/) | 从需求出发重审一组改动，支持指定比较基线，默认只给整理方案 |
 | | [`dbk-pr-commit-reply`](skills/git-workflow/dbk-pr-commit-reply/) | PR 评审收尾（作者视角，仅手动触发）：按领域拆提交 → push → 逐条回复评审意见 → 重新请求评审 |
