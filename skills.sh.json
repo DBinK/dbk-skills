@@ -24,11 +24,12 @@
     },
     {
       "title": "Git Workflow",
-      "description": "Worktree 并行开发、上游冲突合并与 PR 评审闭环工作流。",
+      "description": "Worktree 并行开发、上游冲突合并、改动重审与 PR 评审工作流。",
       "skills": [
         "dbk-git-worktree",
         "dbk-upstream-conflict",
         "dbk-pr-feedback",
+        "dbk-diff-simplify",
         "dbk-pr-execute-reply",
         "dbk-pr-commit-reply",
         "dbk-pr-submit-review"
