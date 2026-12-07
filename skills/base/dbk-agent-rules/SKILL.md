@@ -4,7 +4,7 @@ description: 用户与 Agent 协作的指导规则，适用于一切工作场景
 license: MIT
 metadata:
   author: DBinK
-  version: "0.7.1"
+  version: "0.7.2"
 ---
 
 # Agent 协作准则
@@ -85,7 +85,6 @@ metadata:
 | ----------------------------- | ----------------------- |
 | 纯咨询/方案讨论/防乱改与反问锁| `dbk-ask`               |
 | 输入 /dbk-boost 斜杠命令    | `dbk-boost`             |
-| 写/改文档、PR 描述            | `dbk-doc-style`         |
 | 创建、修改、迭代 skill        | `dbk-skill-dev`         |
 | 写/改 Python 代码             | `dbk-python-style`      |
 | 写/改 Rust 代码、多仓本地 `[patch]` 联调 | `dbk-rust-dev` |

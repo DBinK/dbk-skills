@@ -20,6 +20,16 @@
 ### Added
 
 - 新增 `dbk-boost`（`base/` 分类）：仅显式调用的劲儿大模式（仅通过提示词/斜杠命令 /dbk-boost 显式调用，不自动触发），解除模型对 token 预算的心理约束，禁止以省调用为目的跳过验证，上下文压缩后模式仍生效。
+## 2026-12-07
+
+### Removed
+
+- 移除 `dbk-doc-style`：规则过细且与 `dbk-agent-rules`、`humanizer-zh` 等现有技能重叠，精简上下文并同步清理仓库引用。
+
+### Changed
+
+- `dbk-agent-rules` 升级至 `0.7.2`：从「相关技能路由」表中移除 `dbk-doc-style`。
+
 ## 2026-12-02
 
 ### Changed
