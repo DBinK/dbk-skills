@@ -4,6 +4,16 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，条目按日期组织（个人项目，暂不采用版本号）。
 
+## 2026-12-14
+
+### Added
+
+- 新增 `dbk-tech-doc`（`base/` 分类）：技术文档与方案写作规范，聚焦核心痛点、结论决策与 Before/After 变化，先核查一手事实再成文，并提供失败模式自检清单。
+
+### Changed
+
+- `dbk-agent-rules` 更新至 `0.7.3`，在「相关技能路由」表中补充 `dbk-tech-doc`。
+
 ## 2026-12-03
 
 ### Added
