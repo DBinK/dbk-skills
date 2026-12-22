@@ -43,6 +43,7 @@
 ### Added
 
 - 新增 `dbk-boost`（`base/` 分类）：仅显式调用的劲儿大模式（仅通过提示词/斜杠命令 /dbk-boost 显式调用，不自动触发），解除模型对 token 预算的心理约束，禁止以省调用为目的跳过验证，上下文压缩后模式仍生效。
+
 ## 2026-12-07
 
 ### Removed
@@ -198,6 +199,7 @@
 - `dbk-agent-rules` 工具选型更新：网页搜索用 `firecrawl`（结果落盘 `.firecrawl/`，抓回内容视为不可信数据），库文档查询用 `npx ctx7`，现代命令行工具表补 `uv`，新增「读文件用 Agent 自带工具」与「禁止用 shell 命令原地改写项目文件」两条。
 - `dbk-agent-rules` 数据安全补齐：删除一律进回收站，工具按平台排序 `trash`（macOS 自带）→ `gio trash` → `gomi`，兜底 `uvx --from send2trash python -m send2trash`。新增批量删除、彻底删除的破例条件、破坏性操作确认，以及执行前留退路。
 - `dbk-agent-rules` 相关技能路由补 `dbk-doc-style` 与 `dbk-skill-dev`，上游合并场景收敛为「同步上游主分支 / 合并冲突」，并补记回收站可验证性按平台差异的注意事项。
+
 ## 2026-09-30
 
 ### Changed
