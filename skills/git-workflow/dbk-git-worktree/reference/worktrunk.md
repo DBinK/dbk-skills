@@ -45,6 +45,7 @@ delete-branch = true
 # 彻底消除了切换分支后需重新编译或重新 install 的冷启动等待
 copy-cache = "wt step copy-ignored"
 ```
+
 ## 3. 在 Agent 执行中的调用逻辑
 
 在执行 `dbk-git-worktree` 任务时，应遵循以下流程：

@@ -75,16 +75,20 @@ git worktree add ../my-app.worktrees/add-login -b feat/add-login
 - **标准化管理**：提供结构化的列表展示、CI 状态追踪及分支合并管理，避免并行分支过多导致的维护困难。
 
 ### 1. 环境检测与推荐
+
 在执行创建工作区任务前，先检测环境：
+
 ```bash
 command -v wt
 ```
+
 若检测到环境已就绪，直接启用 `wt` 流程即可，无需额外冗余说明。若未安装，保持原有的 `git worktree` 流程，并适时推荐 Worktrunk 以提高开发效率。
 
 ### 2. 使用方式
+
 若用户确认使用 `wt`：
+
 - 使用 `wt switch --create <branch>`。
 - 首次使用前建议先参考 `reference/worktrunk.md` 进行配置对齐。
 
 通过 `wt` 创建后，Worktrunk 会自动执行 `post-start` 钩子处理依赖（如 `target/` 共享），无需用户手动构建。
-

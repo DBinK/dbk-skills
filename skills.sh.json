@@ -5,22 +5,12 @@
     {
       "title": "Base",
       "description": "协作硬规则、行为模式与 Skill 开发元技能。",
-      "skills": [
-        "dbk-agent-rules",
-        "dbk-ask",
-        "dbk-skill-dev",
-        "dbk-boost",
-        "dbk-tech-doc"
-      ]
+      "skills": ["dbk-agent-rules", "dbk-ask", "dbk-skill-dev", "dbk-boost", "dbk-tech-doc"]
     },
     {
       "title": "Languages",
       "description": "语言栈开发约定与提交/推送前质量门禁。",
-      "skills": [
-        "dbk-python-style",
-        "dbk-rust-dev",
-        "dbk-rust-gates"
-      ]
+      "skills": ["dbk-python-style", "dbk-rust-dev", "dbk-rust-gates"]
     },
     {
       "title": "Git Workflow",

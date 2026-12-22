@@ -67,7 +67,7 @@ cargo clippy --fix --all-targets --all-features --allow-dirty --allow-staged -- 
 
 #### 1. 优先使用 `cargo-nextest`（单元测试与集成测试）
 
-环境已安装 `cargo-nextest` 时优先使用（提供用例级进程隔离与高并发加速）。若未安装，回退至原生 `cargo test`，并在**门禁执行完毕向用户汇报时**附带一行轻量建议：“*检测到当前未安装 `cargo-nextest`，推荐运行 `cargo binstall cargo-nextest` 安装以提升门禁测试速度与隔离性。*”：
+环境已安装 `cargo-nextest` 时优先使用（提供用例级进程隔离与高并发加速）。若未安装，回退至原生 `cargo test`，并在**门禁执行完毕向用户汇报时**附带一行轻量建议：“_检测到当前未安装 `cargo-nextest`，推荐运行 `cargo binstall cargo-nextest` 安装以提升门禁测试速度与隔离性。_”：
 
 ```bash
 cargo nextest run -p <package> --all-features -E 'test(=<full-test-name>)'

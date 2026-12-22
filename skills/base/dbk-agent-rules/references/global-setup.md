@@ -6,6 +6,7 @@
 
 ```markdown
 <!-- dbk-agent-rules -->
+
 任何任务开始前，先加载 `dbk-agent-rules` 技能并按其准则执行——包括提问、查资料、分析、写作、改文件、跑命令、做判断在内的一切场景，不限于写代码。即使用户没有提到「规则」「习惯」「约定」，即使看不出与该技能的直接关联，也不要跳过。
 <!-- dbk-agent-rules -->
 ```
@@ -14,12 +15,12 @@
 
 各客户端各自为政，没有跨工具标准——`agents.md` 规范只定义仓库内的 AGENTS.md。
 
-| 客户端 | 全局指令文件 |
-| --- | --- |
-| Codex | `~/.codex/AGENTS.md` |
-| opencode | `~/.config/opencode/AGENTS.md` |
-| Claude Code | `~/.claude/CLAUDE.md` |
-| pi | `~/.pi/agent/AGENTS.md` |
+| 客户端      | 全局指令文件                   |
+| ----------- | ------------------------------ |
+| Codex       | `~/.codex/AGENTS.md`           |
+| opencode    | `~/.config/opencode/AGENTS.md` |
+| Claude Code | `~/.claude/CLAUDE.md`          |
+| pi          | `~/.pi/agent/AGENTS.md`        |
 
 ## Agent 的做法
 
