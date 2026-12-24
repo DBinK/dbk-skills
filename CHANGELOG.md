@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，条目按日期组织（个人项目，暂不采用版本号）。
 
+## 2026-12-24
+
+### Changed
+
+- `dbk-skill-dev` 更新至 `0.3.0`：在顶部新增「写作哲学：自明性（Self-Explanatory）」总纲；在「个人补充规则」中新增「自明、简洁与正向写作」准则（正向指示、留白可推导细节、单一主述与互斥决策表、参数实测定值）；将第 3 步 `description` 说明收紧为正面归属划分；在 `## 范围护栏` 前新增 `## 按需参考`，收录 [references/composition.md](skills/base/dbk-skill-dev/references/composition.md)（同仓库多技能共享契约/多入口组织模式）；并按上述准则精简开篇、`### 1`、`### 3`、触发实测纪律与 `skills.sh` 分发说明中的重复及可推导内容。
+
 ## 2026-12-22
 
 ### Changed

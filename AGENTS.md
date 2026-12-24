@@ -90,3 +90,4 @@ skills/
   - 新增、改名、移动或删除 Skill 时，同步更新 `README.md`、`skills.sh.json`、`skills/base/dbk-agent-rules/SKILL.md` 的「相关技能路由」表和 `AGENTS.md` 中受影响的条目。
   - **版本号 bump 与 `CHANGELOG.md` 联动**：修改技能后按变更性质更新 frontmatter 的 `metadata.version`（新增 `0.1.0`、影响行为的变更 bump minor、纯格式/微调 bump patch），并同步按 Keep a Changelog 格式更新 [`CHANGELOG.md`](CHANGELOG.md)（按当天日期归档）。
 - 所有改动只修改文件，add/commit/push 由用户决定。
+, 
