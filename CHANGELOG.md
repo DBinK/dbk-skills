@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，条目按日期组织（个人项目，暂不采用版本号）。
 
+## 2026-12-27
+
+### Changed
+
+- `dbk-agent-rules` 更新至 `0.9.0`：在「工具使用 → 现代化命令行工具」表中补充 `powershell.exe（Windows）` → `pwsh`（PowerShell 7；未安装或需 5.1 专属兼容时回退）。
+
 ## 2026-12-24
 
 ### Changed

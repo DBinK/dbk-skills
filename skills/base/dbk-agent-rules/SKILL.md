@@ -4,7 +4,7 @@ description: 用户与 Agent 协作的指导规则，适用于一切工作场景
 license: MIT
 metadata:
   author: DBinK
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Agent 协作准则
@@ -57,11 +57,12 @@ metadata:
 - **库/框架文档查询**：优先用 `npx ctx7`（`library <name> "<query>"` 拿 ID → `docs <id> "<query>"` 取文档）。context7 未收录，或需要迁移指南、发布说明、非 API 参考类页面时，回退到上一条的网页搜索方式。
 - **现代化命令行工具**：环境里已有下列替代品，写命令时直接优先使用，不要退回传统命令：
 
-  | 传统          | 用这个         |
-  | ------------- | -------------- |
-  | grep          | `rg` (ripgrep) |
-  | find          | `fd`           |
-  | pip/pipx/venv | `uv`           |
+  | 传统                      | 用这个                                                  |
+  | ------------------------- | ------------------------------------------------------- |
+  | grep                      | `rg` (ripgrep)                                          |
+  | find                      | `fd`                                                    |
+  | pip/pipx/venv             | `uv`                                                    |
+  | powershell.exe（Windows） | `pwsh`（PowerShell 7；未安装或需 5.1 专属兼容时回退） |
 
 - **读文件**：Agent 自带的文件读取工具优先（一般带行号、可按行范围分段）。没有这类工具时才用命令行，并限定行数，不要把整个文件灌进上下文。
 - **禁止用 shell 命令原地改写项目文件**：`sed -i`、`sd` 带文件参数、`perl -pi`、`awk`/`python -c` 回写、`tee`、`dd` 都不用来改仓库里的源码与配置。改文件统一走编辑工具，它先读后写、要求匹配唯一，操作可追溯。
