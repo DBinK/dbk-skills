@@ -23,7 +23,9 @@
         "dbk-diff-simplify",
         "dbk-pr-execute-reply",
         "dbk-pr-commit-reply",
-        "dbk-pr-submit-review"
+        "dbk-pr-submit-review",
+        "dbk-changelog-draft",
+        "dbk-pr-verify-fixes"
       ]
     }
   ]
