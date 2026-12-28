@@ -1,11 +1,11 @@
 ---
 name: dbk-pr-verify-fixes
-description: 对照 PR 最新提交或指定 commit range，逐条核对评审笔记（notes/review/*.md）或指定 review 意见是否已修复，输出附文件与行号证据的核对表。当用户说「对照新提交看看这些意见修了没」「核对一下上一轮 review 修完了吗」「验证 PR 意见修复情况」「检查 notes/review 里哪些还没修」时使用。只做只读核查并输出结论，不直接修改业务代码，也不自动回复或合并 PR。
-compatibility: 需要可读取本地 git 历史（或已登录 gh CLI 以拉取 PR 提交与 diff）
+description: 对照 PR 最新提交或指定 commit range，逐条核对 PR 上作者为自己的评审评论（或用户显式指定的 review 意见/笔记）是否已修复，输出附文件与行号证据的核对表。当用户说「对照新提交看看我发的意见修了没」「核对一下 PR 上我的 review 评论修完了吗」「验证我提的评审意见修复情况」时使用。只做只读核查并输出结论，不直接修改业务代码，也不自动回复或合并 PR。
+compatibility: 需要已登录 gh CLI（拉取当前用户与 PR 评论/提交）及可读取本地 git 历史
 license: MIT
 metadata:
   author: DBinK
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # 核对评审意见修复情况
@@ -22,9 +22,12 @@ metadata:
 
 ### 1. 确定输入来源
 
-- **评审意见**：优先使用用户指定的笔记路径（如 `notes/review/xxx.md`）或上下文意见；未指定时查找 `./notes/review/` 下最新的评估笔记。
-- **代码基线**：优先使用用户指定的 commit / range（如 `<old_sha>..<new_sha>`）；未指定时检查当前分支 `HEAD`（或通过 `gh pr view` 确认 PR 最新提交）。
-
+- **默认：PR 上作者为自己的评审评论**：
+  1. 用 `gh api user --jq .login` 确认当前 GitHub 登录名。
+  2. 用 `gh pr view --json number,url,headRefOid,baseRefName`（或用户指定的 PR 编号/链接）定位目标 PR。
+  3. 拉取该 PR 的 `reviewThreads`（内联意见）与顶层 `reviews` / `issues/{pr}/comments`，筛选**作者等于当前登录名**且尚未解决（`isResolved == false`）的评论（若用户要求复核全部，则包含已 resolve 线程）。
+- **显式指定时**：仅当用户在指令中明确给出本地 `notes/review/*.md` 路径或粘贴意见文本时，改为按指定内容核对。
+- **代码基线**：优先使用用户指定的 commit / range（如 `<old_sha>..<new_sha>`）；未指定时使用目标 PR 最新提交（或当前分支 `HEAD`）。
 ### 2. 逐条核实
 
 对每条待核对意见：
@@ -42,4 +45,4 @@ metadata:
 | 2 | ... | 部分修 | `src/bar.rs:18` | 缺边界分支处理 |
 | 3 | ... | 未修 | `src/baz.rs:90` | 仍保持原逻辑 |
 
-最后单独列出仍为 `未修` 或 `部分修` 的序号，方便用户直接决定是否继续修复或写回评估笔记。
+最后单独列出仍为 `未修` 或 `部分修` 的序号，方便用户决定下一步是否继续追评或标记 resolve。
