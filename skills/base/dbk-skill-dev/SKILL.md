@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要网络访问 agentskills.io；触发实测示例脚本需 Python 3.10+（推荐 uv）并以 pi CLI 为例；校验可用 `uvx skills-ref`（也可本地安装）
 metadata:
   author: DBinK
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Skill Dev
@@ -25,7 +25,7 @@ Agent Skill 的全生命周期开发：创建、修改、迭代、评估与打�
   - 每条规则只在一处主述，其他位置用指针引用；多条件归类优先写成自上而下、命中即停的互斥决策表。
   - 涉及数值阈值或参数时，以实测结果定值。
 - **版本号更新**：`metadata.version` 使用 semver。首次引入设为 `0.1.0`；影响 agent 行为的内容变更（description、规则、compatibility 等）bump minor（如 `0.1.0` → `0.2.0`）；纯格式/无行为变化 bump patch（如 `0.1.0` → `0.1.1`）。是否 bump 由用户决定，不强制。
-- **`evals/trigger-queries.json` 是可选产物**：不要因为"在做技能开发"就自动创建它，也不要把创建它当成开发流程的必做项。目标仓库没有这套查询集时，不要主动补建。只在需要验证触发、或用户问到触发率时，提醒用户"可以建一套查询集来实测"。仓库里已有查询集时，才按第 5 步跑实测。
+- **`evals/trigger-queries.json` 与 `evals/bench.json` 是可选产物**：不要因为"在做技能开发"就自动创建它们，也不要把创建它们当成开发流程的必做项。目标仓库没有时不要主动补建；仅在需要验证触发率、或做行为质量对照回归时按需创建与运行。
 
 ## 核心原则：llms.txt 是唯一事实标准
 
@@ -90,6 +90,10 @@ uv run scripts/run_trigger_eval.py <skill>/evals/trigger-queries.json <skill-nam
 - **客户端之间不可比**：同一技能在不同客户端或模型下分数差异很大，前后对比必须固定同一客户端。
 - **改完边界要复跑正例**：往“不适用”补误触发场景有时反而会吸引命中，每次改 `description` 后正负例都要重跑。
 - **整批全 0 先查客户端报错**：常见原因是客户端未注入技能，或 API 报错（如额度不足）导致运行标为 `ERR`。
+
+#### 行为质量对照实测（可选）
+
+需要验证新 Skill 或规则迭代对 Agent 实际行为（工具调用、文件副作用、回复质量）的影响时，在独立临时沙箱中做对照组实测（无技能 `none` / 原版 `baseline` / 新版 `new` 按需组合）。默认参考实现面向 `omp` CLI，详见 [references/omp-benchmark.md](references/omp-benchmark.md) 与 [scripts/run_omp_bench.py](scripts/run_omp_bench.py)。
 
 ### 6. 打包与呈现
 
