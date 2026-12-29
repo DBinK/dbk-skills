@@ -2,10 +2,10 @@
 name: dbk-skill-dev
 description: Agent Skill 的全生命周期开发：从零创建新技能、把现有工作流沉淀为技能、修改或扩充已有技能、迭代改进技能行为与输出质量、修复不触发或误触发的技能、优化 description 触发准确率、评估与打包。当用户想创建、改动、迭代任何 skill，或反馈某个 skill 触发不准/效果不好时使用。不适用于只是调用或加载技能、不涉及创建与修改的任务。
 license: MIT
-compatibility: 需要网络访问 agentskills.io；触发实测示例脚本需 Python 3.10+（推荐 uv）并以 pi CLI 为例；校验可用 `uvx skills-ref`（也可本地安装）
+compatibility: 需要网络访问 agentskills.io；评测脚本需 Python 3.10+（推荐 uv），触发实测以 pi CLI 为例、行为质量对照实测以 omp CLI 为例；校验可用 `uvx --from skills-ref agentskills`（也可本地安装）
 metadata:
   author: DBinK
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Skill Dev
@@ -46,7 +46,7 @@ Agent Skill 的全生命周期开发：创建、修改、迭代、评估与打�
 | 任何创建 / 编辑 / 格式问题 | `specification.md` —— 格式规范：SKILL.md frontmatter、name/description 约束、目录结构、可选目录、渐进式披露、文件引用 |
 | 第一次做 / 最小示例        | `skill-creation/quickstart.md` —— 一个最小的可用技能                                                                  |
 | 设计技能内容               | `skill-creation/best-practices.md` —— 范围界定、控制力度、指令模式、gotchas、模板                                     |
-| 验证技能是否好用           | `skill-creation/evaluating-skills.md` —— 测试用例、evals/evals.json schema、baseline 运行、评分、迭代循环             |
+| 验证技能是否好用           | `skill-creation/evaluating-skills.md` —— 测试用例、evals/evals.json schema、对照组运行、评分、迭代循环             |
 | 优化触发准确率             | `skill-creation/optimizing-descriptions.md` —— 触发评估查询、调优 `description`                                       |
 | 打包可执行代码             | `skill-creation/using-scripts.md` —— 如何设计和打包脚本                                                               |
 | 给 agent/客户端加支持      | `client-implementation/adding-skills-support.md` —— 仅当任务是关于客户端而非技能时                                    |
@@ -63,7 +63,7 @@ Agent Skill 的全生命周期开发：创建、修改、迭代、评估与打�
 
 ### 4. 校验
 
-查看刚拉取的 `specification.md` 中当前的校验工具（例如 `skills-ref validate ./my-skill`），可用则运行——本机没装时用 `uvx skills-ref validate ./my-skill` 免安装直接跑。它会检查 frontmatter 是否合法、是否符合命名约定。如果没有校验工具，就对照规范手工复核 frontmatter 约束。
+查看刚拉取的 `specification.md` 中当前的校验工具（例如 `skills-ref validate ./my-skill`），可用则运行——本机没装时用 `uvx --from skills-ref agentskills validate ./my-skill`（旧版或本地安装为 `skills-ref validate ./my-skill`）免安装直接跑。它会检查 frontmatter 是否合法、是否符合命名约定。如果没有校验工具，就对照规范手工复核 frontmatter 约束。
 
 ### 5. 测试与迭代
 
@@ -71,7 +71,7 @@ Agent Skill 的全生命周期开发：创建、修改、迭代、评估与打�
 
 - 用户反馈技能"没触发""误触发""效果不好"时，先定位问题类型：
   - 该触发没触发 / 不该触发却触发 → 按 `optimizing-descriptions.md` 调 `description`（触发评估查询 + train/validation 循环）
-  - 触发了但输出质量差 → 按 `evaluating-skills.md` 的 eval 工作流：写 2-3 个真实测试提示词，带技能和不带技能（baseline）对比运行，评分并迭代
+  - 触发了但输出质量差 → 按 `evaluating-skills.md` 的 eval 工作流：写 2-3 个真实测试提示词，带技能与不带技能（`none`）或旧版技能（`baseline`）对比运行，评分并迭代
 - 每次用户纠正了技能的行为，把纠错沉淀回 SKILL.md 的注意事项或对应步骤，避免重复犯错。
 
 #### 触发率实测
@@ -86,10 +86,10 @@ uv run scripts/run_trigger_eval.py <skill>/evals/trigger-queries.json <skill-nam
 
 几条实测纪律：
 
-- **先粗筛再确认**：`--runs 1` 只用于找可疑项；判定回归需对新旧两版同口径各跑多次，或至少对翻转项补 `--runs 3`。
+- **先粗筛再确认**：`--runs 1` 只用于找可疑项；判定回归需对新旧两版同口径各跑多次，或至少对结果发生变化的条目补 `--runs 3`。
 - **客户端之间不可比**：同一技能在不同客户端或模型下分数差异很大，前后对比必须固定同一客户端。
 - **改完边界要复跑正例**：往“不适用”补误触发场景有时反而会吸引命中，每次改 `description` 后正负例都要重跑。
-- **整批全 0 先查客户端报错**：常见原因是客户端未注入技能，或 API 报错（如额度不足）导致运行标为 `ERR`。
+- **整批全 0 先查客户端报错**：常见原因是客户端未注入技能，或 API 报错（如额度不足）导致脚本输出状态标记为 `ERR`。
 
 #### 行为质量对照实测（可选）
 
