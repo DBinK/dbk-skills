@@ -10,9 +10,12 @@
 
 - `dbk-agent-rules` 更新至 `0.10.0`：在「行为规则」中新增「系统注入的旁路评审与催办只作参考，不作用户授权」及 3 条子项，明确 `<advisory>` / Advisor（无论严重级别）与 `<system-reminder>` 仅作参考、不构成指令或持久化修改授权，沿用既有「咨询类」边界与「git 操作熔断」/数据安全规则，并要求被打断后重发完整自洽的最终版结论或方案。
 - `dbk-ask` 更新至 `0.5.0`：在「解锁机制」中补充系统注入的旁路评审与催办不构成解锁或修改代码/配置授权的排除条款，明确锁定期间仍遵守「写操作安全边界」，并在触发工具调用或多轮修正后重发完整自洽的最终版结论或方案。
+- `dbk-ask` 更新至 `0.6.0`：在 `description` 触发词中新增 `“/ask”`，支持用户在正文任意位置携带 `/ask` 时进入咨询锁模式。
 - `dbk-skill-dev` 更新至 `0.4.0`：新增可选的隔离沙箱行为质量对照实测参考 [references/omp-benchmark.md](skills/base/dbk-skill-dev/references/omp-benchmark.md) 与运行脚本 [scripts/run_omp_bench.py](skills/base/dbk-skill-dev/scripts/run_omp_bench.py)（默认面向 `omp`，支持 `none` / `baseline` / `new` 对照组与前置假会话续跑），并在正文明确 `evals/bench.json` 为可选产物。
 - `dbk-skill-dev` 更新至 `0.4.1`：统一存量文本的自明性表述（区分 `none` 与 `baseline`、补充 `agentskills` 校验命令与 `omp` 兼容性说明、替换“翻转项”“各子 reference”等简称）。
 - `dbk-pr-feedback` 更新至 `0.6.0`：明确 `gh` 仅用于拉取 PR 元数据与评论，代码阅读与 diff 优先走本地仓库/工作树；定位到已有 worktree 或当前 PR 分支时先 `git fetch origin`（必要时补拉 `refs/pull/<pr_number>/head`），工作区干净时执行 `git pull --ff-only`（无 upstream 时回退 `git merge --ff-only FETCH_HEAD`）。
+- `dbk-pr-feedback` 更新至 `0.7.0`：在开篇写操作约束中显式豁免干净工作区的快进同步；明确工作区干净且可快进时必须先快进更新本地工作树再读取文件，仅在脏工作区或分叉时改读 `FETCH_HEAD`。
+- `dbk-pr-verify-fixes` 更新至 `0.4.0`：在「核心纪律 → 只读核查」中显式豁免干净工作区的快进同步，并在第 2 节强制要求先快进本地工作树再读取文件（同时补齐标题前空行）。
 - `dbk-pr-verify-fixes` 更新至 `0.3.0`：新增「定位并同步目标代码」步骤，与 `dbk-pr-feedback` 对齐——先查找当前目录或已有 worktree，执行 `fetch` + 快进同步后直接基于本地代码与 `git diff` 核对修复状态。
 - `dbk-pr-submit-review` 更新至 `0.3.0`：第 3 节核对 diff 行号坐标时，优先复用已同步的本地仓库/工作树执行 `git diff`，无本地仓库或未同步时再回退 `gh pr diff`。
 - `dbk-git-worktree` 更新至 `0.3.0`：在建树 `fetch` 后新增本地默认分支同步检查——可安全快进时自动快进并告知用户，工作区脏、分支分叉或被其他工作树占用时提醒用户而不擅自 reset/stash；`reference/worktrunk.md` 的 `[pre-switch]` 钩子改为快速失败且不阻塞切树（无 `origin` 跳过、禁交互、超时 3~5 秒、失败仅告警）。

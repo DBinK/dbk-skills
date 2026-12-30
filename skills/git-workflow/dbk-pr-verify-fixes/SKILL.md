@@ -5,7 +5,7 @@ compatibility: 需要已登录 gh CLI（拉取当前用户与 PR 评论/提交�
 license: MIT
 metadata:
   author: DBinK
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # 核对评审意见修复情况
@@ -14,7 +14,7 @@ metadata:
 
 ## 核心纪律
 
-- **只读核查**：本技能执行期间不修改业务代码、不发 PR 评论、不执行提交/推送。
+- **只读核查（豁免快进同步）**：本技能执行期间不修改业务代码、不发 PR 评论、不执行提交/推送；**工作区干净时快进同步目标 PR 工作树（`pull --ff-only` / `merge --ff-only FETCH_HEAD`）属于允许的准备动作**。
 - **以代码证据为准**：仅写“commit message 说已修”不算证据；每条结论必须给出当前代码的文件路径、行号或对应 diff 证据。
 - **严格区分状态**：使用固定四态标签——`已修`、`部分修`、`未修`、`不修/已豁免`（仅在笔记或用户明确豁免时使用）。
 
@@ -28,9 +28,10 @@ metadata:
   3. 拉取该 PR 的 `reviewThreads`（内联意见）与顶层 `reviews` / `issues/{pr}/comments`，筛选**作者等于当前登录名**且尚未解决（`isResolved == false`）的评论（若用户要求复核全部，则包含已 resolve 线程）。
 - **显式指定时**：仅当用户在指令中明确给出本地 `notes/review/*.md` 路径或粘贴意见文本时，改为按指定内容核对。
 - **代码基线**：优先使用用户指定的 commit / range（如 `<old_sha>..<new_sha>`）；未指定时使用目标 PR 最新提交（或当前分支 `HEAD`）。
+
 ### 2. 定位并同步目标代码
 
-`gh` 仅用于拉取当前用户与 PR 元数据/评论，**代码阅读与 diff 优先走本地仓库或已有工作树**。具体定位与同步顺序遵循 `/skill:dbk-pr-feedback` 第 2 节（同仓库复用本仓、无 upstream 时单独 `fetch refs/pull/<pr_number>/head` 再 `merge --ff-only FETCH_HEAD`，脏工作区或分叉不 reset/stash）。
+`gh` 仅用于拉取当前用户与 PR 元数据/评论，**代码阅读与 diff 优先走本地仓库或已有工作树**。具体定位与同步顺序遵循 `/skill:dbk-pr-feedback` 第 2 节：目标工作区干净且可快进时，**必须先快进更新本地工作树**（无 upstream 时单独 `fetch refs/pull/<pr_number>/head` 再 `merge --ff-only FETCH_HEAD`）再直接读本地文件；仅当工作区脏、分叉或无对应工作树时，才改读 `FETCH_HEAD`。
 
 ### 3. 逐条核实
 

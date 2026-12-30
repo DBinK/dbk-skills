@@ -5,12 +5,12 @@ compatibility: 需要已安装并登录 gh CLI（拉取 GitHub PR 意见时）
 license: MIT
 metadata:
   author: DBinK
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # 评审意见评估
 
-评估来自 GitHub PR 或对话上下文的评审意见（兼顾 **PR 作者自查外部反馈** 与 **作为 Reviewer 审查他人 PR** 两种场景）。核心纪律：**先核实，再定夺**——不马上照单全收别人的意见，也不在定夺前直接动手改代码或对外发评论。本技能执行与定夺期间，**唯一允许写入的文件是 `./notes/review/` 下的评估笔记**，严禁修改任何项目业务代码或配置文件。
+评估来自 GitHub PR 或对话上下文的评审意见（兼顾 **PR 作者自查外部反馈** 与 **作为 Reviewer 审查他人 PR** 两种场景）。核心纪律：**先核实，再定夺**——不马上照单全收别人的意见，也不在定夺前直接动手改代码或对外发评论。本技能执行与定夺期间，除第 2 步允许的干净工作区快进同步外，**唯一允许写入的文件是 `./notes/review/` 下的评估笔记**，严禁修改任何项目业务代码或配置文件。
 
 ## 工作流
 
@@ -71,8 +71,8 @@ gh api repos/{owner}/{repo}/issues/{pr_number}/comments
 1. **当前工作区正好是目标 PR 分支**：
    - 先 `git fetch origin`（若为 fork PR 或需确保拿到最新头提交，执行 `git fetch --no-tags origin "refs/pull/<pr_number>/head"`）检查本地 `HEAD` 是否落后于远端最新提交（`headRefOid`）。
    - 若落后于远端，先检查 `git status --porcelain`：
-     - 工作区干净时执行 `git pull --ff-only`（无 upstream tracking 分支时回退 `git merge --ff-only FETCH_HEAD`）拉取最新代码；
-     - 若有未提交改动或因强推/变基无法快进，**绝不擅自 reset/stash 抹掉本地改动**，先告知用户或直接读取 `FETCH_HEAD` / `origin/<headRefName>` 的内容。
+     - 工作区干净且可快进时，**必须先执行** `git pull --ff-only`（无 upstream tracking 分支时回退 `git merge --ff-only FETCH_HEAD`）更新本地工作树，再直接读取本地文件（不要跳过快进改读 `FETCH_HEAD`）；
+     - 仅当工作区有未提交改动或因强推/变基无法快进时，**绝不擅自 reset/stash 抹掉本地改动**，先告知用户并改为读取 `FETCH_HEAD` / `origin/<headRefName>` 的内容。
 2. **当前工作区不是目标分支 → 查找已有 Worktree**：
    - 运行 `git worktree list` 检查本地是否已有检出该分支的工作树（含 `.worktrees/` 下的目录）。
    - 若找到对应 worktree，先执行 `git -C <worktree_path> fetch origin`（必要时补拉 `refs/pull/<pr_number>/head`），确认该 worktree 工作区干净后再执行 `git -C <worktree_path> pull --ff-only`（无 upstream 时回退 `git -C <worktree_path> merge --ff-only FETCH_HEAD`），**直接读取该目录下的文件与 `git diff` 进行核实**。
