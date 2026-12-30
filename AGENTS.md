@@ -6,9 +6,9 @@
 
 **动手开发前，先加载 `skills/base/dbk-agent-rules/SKILL.md`，按其协作准则执行。**
 
-**开发、修改、迭代任何 skill 之前，先加载 `skills/base/dbk-skill-dev/SKILL.md` 并按其工作流执行。**
+**开发、修改、迭代任何 skill 之前，先加载 `skills/base/dbk-skills-dev/SKILL.md` 并按其工作流执行。**
 
-`dbk-skill-dev` 的核心要求（详见该文件）：
+`dbk-skills-dev` 的核心要求（详见该文件）：
 
 - 格式规范以 https://agentskills.io/llms.txt 为唯一事实标准，动手前先拉取索引和对应页面，不要凭记忆写。
 - description 是唯一的触发机制，必须同时说明"做什么"和"何时用"，并列出用户真实会说的话。
@@ -63,10 +63,10 @@ skills/
 
 3. **触发实测**：用 `evals/trigger-queries.json` 里的正负例查询做无头运行，检查目标 skill 是否被加载。查询集是可选产物，默认跟随仓库现状：有就按下面跑实测，没有就提醒用户"可以建一套查询集来实测触发率"，不要主动补建，也不要跳过验证直接宣称改好了。
 
-   已在客户端配置的 Skill，可用仓库脚本 `skills/base/dbk-skill-dev/scripts/run_trigger_eval.py` 实测。脚本在空目录启动 pi，不读取本仓库的 `.agents/skills/`。
+   已在客户端配置的 Skill，可用仓库脚本 `skills/base/dbk-skills-dev/scripts/run_trigger_eval.py` 实测。脚本在空目录启动 pi，不读取本仓库的 `.agents/skills/`。
 
    ```bash
-   uv run skills/base/dbk-skill-dev/scripts/run_trigger_eval.py \
+   uv run skills/base/dbk-skills-dev/scripts/run_trigger_eval.py \
      skills/<分类>/<skill名>/evals/trigger-queries.json <skill名> --runs 1
    ```
 

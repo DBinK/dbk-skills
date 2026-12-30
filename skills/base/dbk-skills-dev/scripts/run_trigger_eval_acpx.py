@@ -11,7 +11,7 @@ Agent Client Protocol 拿结构化事件，判定依据只有一个——有没�
 
 用法：
 
-    uv run skills/base/dbk-skill-dev/scripts/run_trigger_eval_acpx.py \
+    uv run skills/base/dbk-skills-dev/scripts/run_trigger_eval_acpx.py \
         skills/base/dbk-agent-rules/evals/trigger-queries.json dbk-agent-rules
 
 常用参数：--agent（默认 pi）、--runs、--workers、--cwd、--timeout、--verbose。

@@ -1,11 +1,11 @@
 ---
-name: dbk-skill-dev
+name: dbk-skills-dev
 description: Agent Skill 的全生命周期开发：从零创建新技能、把现有工作流沉淀为技能、修改或扩充已有技能、迭代改进技能行为与输出质量、修复不触发或误触发的技能、优化 description 触发准确率、评估与打包。当用户想创建、改动、迭代任何 skill，或反馈某个 skill 触发不准/效果不好时使用。不适用于只是调用或加载技能、不涉及创建与修改的任务。
 license: MIT
 compatibility: 需要网络访问 agentskills.io；评测脚本需 Python 3.10+（推荐 uv），触发实测以 pi CLI 为例、行为质量对照实测以 omp CLI 为例；校验可用 `uvx --from skills-ref agentskills`（也可本地安装）
 metadata:
   author: DBinK
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Skill Dev

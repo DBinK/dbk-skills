@@ -37,7 +37,7 @@
 | --------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `base/`         | [`dbk-agent-rules`](skills/base/dbk-agent-rules/)                     | Agent 协作准则：中文回答、咨询/改动边界、git 操作熔断、命名只推荐                                                            |
 |                 | [`dbk-ask`](skills/base/dbk-ask/)                                     | 咨询与方案探讨安全锁：反谄媚/防脑补反讽、主动调研网上现有方案、允许写方案文档、代码只读与原子验证、输出状态锁、拍板后解锁    |
-|                 | [`dbk-skill-dev`](skills/base/dbk-skill-dev/)                         | Skill 全生命周期开发：创建、迭代、触发优化与评估                                                                             |
+|                 | [`dbk-skills-dev`](skills/base/dbk-skills-dev/)                       | Skill 全生命周期开发：创建、迭代、触发优化与评估                                                                             |
 |                 | [`dbk-boost`](skills/base/dbk-boost/)                                 | 劲儿大模式（仅手动触发）：解除 token 预算心理约束，最大投入深度干活，压缩后不失效                                            |
 |                 | [`dbk-tech-doc`](skills/base/dbk-tech-doc/)                           | 技术文档与方案写作规范：聚焦核心痛点、结论决策与 Before/After 变化，避免实现流水账与边缘展开                                 |
 | `languages/`    | [`dbk-python-style`](skills/languages/dbk-python-style/)              | Python 约定：uv、3.10+ 基线、类型注解风格、pathlib、rich/loguru                                                              |

@@ -71,20 +71,20 @@
 
 ```bash
 # 迭代验证：对比 HEAD 原版与当前新版（默认 variants = baseline,new）
-uv run skills/base/dbk-skill-dev/scripts/run_omp_bench.py \
+uv run skills/base/dbk-skills-dev/scripts/run_omp_bench.py \
   skills/<分类>/<skill>/evals/bench.json \
   --skill skills/<分类>/<skill>/SKILL.md \
   --model <provider/model>
 
 # 新 Skill 验证：无 Skill vs 新版
-uv run skills/base/dbk-skill-dev/scripts/run_omp_bench.py \
+uv run skills/base/dbk-skills-dev/scripts/run_omp_bench.py \
   skills/<分类>/<skill>/evals/bench.json \
   --skill skills/<分类>/<skill>/SKILL.md \
   --model <provider/model> \
   --variants none,new
 
 # 仅跑单个用例并保留临时沙箱排障，同时导出 JSON 报告
-uv run skills/base/dbk-skill-dev/scripts/run_omp_bench.py \
+uv run skills/base/dbk-skills-dev/scripts/run_omp_bench.py \
   skills/<分类>/<skill>/evals/bench.json \
   --skill skills/<分类>/<skill>/SKILL.md \
   --model <provider/model> \

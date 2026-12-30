@@ -92,7 +92,7 @@ metadata:
 | 纯咨询/方案讨论/只读讨论锁                     | `/skill:dbk-ask`               |
 | 输入 /dbk-boost 斜杠命令                       | `/skill:dbk-boost`             |
 | 编写、重构或精简技术文档/方案                  | `/skill:dbk-tech-doc`          |
-| 创建、修改、迭代 skill                         | `/skill:dbk-skill-dev`         |
+| 创建、修改、迭代 skill                         | `/skill:dbk-skills-dev`        |
 | 写/改 Python 代码                              | `/skill:dbk-python-style`      |
 | 写/改 Rust 代码、多仓本地 `[patch]` 联调       | `/skill:dbk-rust-dev`          |
 | Rust 项目里要 commit/push                      | `/skill:dbk-rust-gates`        |
