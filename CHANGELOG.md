@@ -14,6 +14,8 @@
 - `dbk-skill-dev` 更新至 `0.4.0`：新增可选的隔离沙箱行为质量对照实测参考 [references/omp-benchmark.md](skills/base/dbk-skill-dev/references/omp-benchmark.md) 与运行脚本 [scripts/run_omp_bench.py](skills/base/dbk-skill-dev/scripts/run_omp_bench.py)（默认面向 `omp`，支持 `none` / `baseline` / `new` 对照组与前置假会话续跑），并在正文明确 `evals/bench.json` 为可选产物。
 - `dbk-skill-dev` 更新至 `0.4.1`：统一存量文本的自明性表述（区分 `none` 与 `baseline`、补充 `agentskills` 校验命令与 `omp` 兼容性说明、替换“翻转项”“各子 reference”等简称）。
 - `dbk-pr-feedback` 更新至 `0.6.0`：明确 `gh` 仅用于拉取 PR 元数据与评论，代码阅读与 diff 优先走本地仓库/工作树；定位到已有 worktree 或当前 PR 分支时先 `git fetch origin`（必要时补拉 `refs/pull/<pr_number>/head`），工作区干净时执行 `git pull --ff-only`（无 upstream 时回退 `git merge --ff-only FETCH_HEAD`）。
+- `dbk-pr-feedback` 更新至 `0.8.0`：快进前的干净检查改为 `git status --porcelain -uno`，通用地忽略未跟踪文件（远端同名文件冲突由 Git 自动拒绝），避免无关未跟踪文件误拦本地快进。
+- `dbk-pr-verify-fixes` 更新至 `0.5.0`：同步将快进前的干净检查明确为 `git status --porcelain -uno`，避免未跟踪文件误拦本地快进。
 - `dbk-pr-feedback` 更新至 `0.7.0`：在开篇写操作约束中显式豁免干净工作区的快进同步；明确工作区干净且可快进时必须先快进更新本地工作树再读取文件，仅在脏工作区或分叉时改读 `FETCH_HEAD`。
 - `dbk-pr-verify-fixes` 更新至 `0.4.0`：在「核心纪律 → 只读核查」中显式豁免干净工作区的快进同步，并在第 2 节强制要求先快进本地工作树再读取文件（同时补齐标题前空行）。
 - `dbk-pr-verify-fixes` 更新至 `0.3.0`：新增「定位并同步目标代码」步骤，与 `dbk-pr-feedback` 对齐——先查找当前目录或已有 worktree，执行 `fetch` + 快进同步后直接基于本地代码与 `git diff` 核对修复状态。

@@ -5,7 +5,7 @@ compatibility: 需要已登录 gh CLI（拉取当前用户与 PR 评论/提交�
 license: MIT
 metadata:
   author: DBinK
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # 核对评审意见修复情况
@@ -31,7 +31,7 @@ metadata:
 
 ### 2. 定位并同步目标代码
 
-`gh` 仅用于拉取当前用户与 PR 元数据/评论，**代码阅读与 diff 优先走本地仓库或已有工作树**。具体定位与同步顺序遵循 `/skill:dbk-pr-feedback` 第 2 节：目标工作区干净且可快进时，**必须先快进更新本地工作树**（无 upstream 时单独 `fetch refs/pull/<pr_number>/head` 再 `merge --ff-only FETCH_HEAD`）再直接读本地文件；仅当工作区脏、分叉或无对应工作树时，才改读 `FETCH_HEAD`。
+`gh` 仅用于拉取当前用户与 PR 元数据/评论，**代码阅读与 diff 优先走本地仓库或已有工作树**。具体定位与同步顺序遵循 `/skill:dbk-pr-feedback` 第 2 节：以 `git status --porcelain -uno` 判定是否干净（**未跟踪文件不阻塞快进**），可快进时**必须先快进更新本地工作树**（无 upstream 时单独 `fetch refs/pull/<pr_number>/head` 再 `merge --ff-only FETCH_HEAD`）再直接读本地文件；仅当已跟踪文件脏、远端同名文件冲突、分叉或无对应工作树时，才改读 `FETCH_HEAD`。
 
 ### 3. 逐条核实
 

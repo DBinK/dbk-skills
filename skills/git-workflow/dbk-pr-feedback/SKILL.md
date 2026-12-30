@@ -5,7 +5,7 @@ compatibility: 需要已安装并登录 gh CLI（拉取 GitHub PR 意见时）
 license: MIT
 metadata:
   author: DBinK
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # 评审意见评估
@@ -70,12 +70,12 @@ gh api repos/{owner}/{repo}/issues/{pr_number}/comments
 
 1. **当前工作区正好是目标 PR 分支**：
    - 先 `git fetch origin`（若为 fork PR 或需确保拿到最新头提交，执行 `git fetch --no-tags origin "refs/pull/<pr_number>/head"`）检查本地 `HEAD` 是否落后于远端最新提交（`headRefOid`）。
-   - 若落后于远端，先检查 `git status --porcelain`：
-     - 工作区干净且可快进时，**必须先执行** `git pull --ff-only`（无 upstream tracking 分支时回退 `git merge --ff-only FETCH_HEAD`）更新本地工作树，再直接读取本地文件（不要跳过快进改读 `FETCH_HEAD`）；
-     - 仅当工作区有未提交改动或因强推/变基无法快进时，**绝不擅自 reset/stash 抹掉本地改动**，先告知用户并改为读取 `FETCH_HEAD` / `origin/<headRefName>` 的内容。
+   - 若落后于远端，先检查 `git status --porcelain -uno`（**仅看已跟踪文件；未跟踪文件不阻塞快进**，远端同名文件冲突由 Git 自动拒绝）：
+     - 已跟踪文件干净且可快进时，**必须先执行** `git pull --ff-only`（无 upstream tracking 分支时回退 `git merge --ff-only FETCH_HEAD`）更新本地工作树，再直接读取本地文件（不要跳过快进改读 `FETCH_HEAD`）；
+     - 仅当已跟踪文件有未提交改动、远端同名未跟踪文件冲突或因强推/变基无法快进时，**绝不擅自 reset/stash 抹掉本地改动**，先告知用户并改为读取 `FETCH_HEAD` / `origin/<headRefName>` 的内容。
 2. **当前工作区不是目标分支 → 查找已有 Worktree**：
    - 运行 `git worktree list` 检查本地是否已有检出该分支的工作树（含 `.worktrees/` 下的目录）。
-   - 若找到对应 worktree，先执行 `git -C <worktree_path> fetch origin`（必要时补拉 `refs/pull/<pr_number>/head`），确认该 worktree 工作区干净后再执行 `git -C <worktree_path> pull --ff-only`（无 upstream 时回退 `git -C <worktree_path> merge --ff-only FETCH_HEAD`），**直接读取该目录下的文件与 `git diff` 进行核实**。
+   - 若找到对应 worktree，先执行 `git -C <worktree_path> fetch origin`（必要时补拉 `refs/pull/<pr_number>/head`），确认该 worktree **已跟踪文件干净**（`git -C <worktree_path> status --porcelain -uno`，未跟踪文件不阻塞快进）后再执行 `git -C <worktree_path> pull --ff-only`（无 upstream 时回退 `git -C <worktree_path> merge --ff-only FETCH_HEAD`），**直接读取该目录下的文件与 `git diff` 进行核实**。
 3. **本地同仓库但无对应 Worktree**：
    - 先 `git fetch origin "refs/pull/<pr_number>/head"`（以及基线分支 `origin <baseRefName>`）将 PR 最新提交拉到本地对象库。
    - 轻量核实可结合 `git diff "$baseRefOid"..."$headRefOid"` 与 `git show FETCH_HEAD:<path>` 查看；需要跨多文件检索时，可在临时目录建立只读工作树（如 `git worktree add --detach /tmp/pr-review-<pr_number> FETCH_HEAD`）或浅克隆。
