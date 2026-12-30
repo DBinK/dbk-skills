@@ -10,7 +10,7 @@ metadata:
 
 # PR 评审修复的执行与落地（作者视角）
 
-作为 PR 作者（比 `dbk-pr-commit-reply` 多一步）：在 `dbk-pr-feedback` 或对话中已经定夺好修复方案后，从**改代码**开始，一路做到分段提交、推送、逐条回复 reviewer 并重新请求评审。
+作为 PR 作者（比 `/skill:dbk-pr-commit-reply` 多一步）：在 `/skill:dbk-pr-feedback` 或对话中已经定夺好修复方案后，从**改代码**开始，一路做到分段提交、推送、逐条回复 reviewer 并重新请求评审。
 
 ## 授权前提
 
@@ -18,9 +18,9 @@ metadata:
 
 不适用：
 
-- 只聊方案、只要评估，不动手 → 走 `dbk-pr-feedback` 或普通对话
-- 改动已经就绪、只差提交推送和回复 → 走 `dbk-pr-commit-reply`
-- 作为 reviewer 把评估笔记发为 PR 内联评论 → 走 `dbk-pr-submit-review`
+- 只聊方案、只要评估，不动手 → 走 `/skill:dbk-pr-feedback` 或普通对话
+- 改动已经就绪、只差提交推送和回复 → 走 `/skill:dbk-pr-commit-reply`
+- 作为 reviewer 把评估笔记发为 PR 内联评论 → 走 `/skill:dbk-pr-submit-review`
 - 只改代码不提交、只提交不回复、创建或合并 PR、排查 CI → 都不走本技能
 
 ## 工作流
@@ -41,11 +41,11 @@ metadata:
 
 ### 3. 自检
 
-按语言栈跑门禁（Rust 项目走 `dbk-rust-gates`，其他按项目约定），确认改动可用。
+按语言栈跑门禁（Rust 项目走 `/skill:dbk-rust-gates`，其他按项目约定），确认改动可用。
 
 ### 4. 分段提交
 
-改动跨多个领域（不同模块、不同评审条目、代码改动 vs 格式化 vs 文档）且量较大时，按领域拆成多次提交；单一领域的改动用一个提交。切分判据与 `dbk-pr-commit-reply` 一致：
+改动跨多个领域（不同模块、不同评审条目、代码改动 vs 格式化 vs 文档）且量较大时，按领域拆成多次提交；单一领域的改动用一个提交。切分判据与 `/skill:dbk-pr-commit-reply` 一致：
 
 - 一个提交只做一件事，message 能一句话说清；
 - 尽量让每个提交独立可构建，冲突时以不破坏构建为先；

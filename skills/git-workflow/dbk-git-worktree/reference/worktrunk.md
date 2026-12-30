@@ -39,6 +39,21 @@ remove = false
 # 删除工作区时自动清理关联分支 (仅已合并分支)，减少过期分支堆积
 delete-branch = true
 
+[pre-switch]
+# 每次 wt switch 建树或切换前尝试抓取远端最新引用，避免基于滞后的 origin/* 建树。
+# 规则：无 origin 跳过；禁交互提示；超时为经验值（SSH 3s / HTTP 5s，可按网络环境调整）；失败仅告警，不阻塞切树。
+fetch = '''
+# 纯本地仓库没有 origin，直接跳过
+git remote get-url origin >/dev/null 2>&1 || exit 0
+
+# 禁密码交互 + 快速超时，离线或失败时只打印提示并返回 0
+GIT_TERMINAL_PROMPT=0 \
+GIT_SSH_COMMAND='ssh -o ConnectTimeout=3 -o BatchMode=yes' \
+  git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=5 \
+  fetch --no-tags origin \
+  || echo "[pre-switch] git fetch 跳过（离线或超时）"
+'''
+
 [post-start]
 # 核心能力：利用文件系统 CoW (copy-on-write) 机制
 # 在创建工作区时瞬间克隆已有的依赖目录 (node_modules) 和构建产物 (Rust target/)
@@ -55,7 +70,7 @@ copy-cache = "wt step copy-ignored"
    command -v wt >/dev/null 2>&1 && echo "Worktrunk installed"
    ```
 2. **决策路径**：
-   - **已安装 `wt`**：优先使用 `wt switch --create <branch>`。它将自动触发 `post-start` 钩子，通过 `wt step copy-ignored` 实现瞬间构建。
+   - **已安装 `wt`**：先确认远端引用最新（`git fetch --no-tags origin`），再显式基于远端默认分支创建：`wt switch --create <branch> --base origin/<default_branch>`（仅用户明确指定本地基线时例外）。它将自动触发 `post-start` 钩子，通过 `wt step copy-ignored` 实现瞬间构建。
    - **未安装 `wt`**：提示用户："检测到未安装 Worktrunk，推荐安装以开启并行开发缓存共享，是否需要安装指南？"，随后继续执行原生的 `git worktree add` 流程。
 3. **确认与执行**：
    - 保持分支命名规范的询问纪律。

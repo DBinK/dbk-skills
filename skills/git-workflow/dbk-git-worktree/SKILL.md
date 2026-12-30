@@ -4,7 +4,7 @@ description: 创建 git worktree 并行开发环境，只负责新建。当用�
 license: MIT
 metadata:
   author: DBinK
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # worktree 创建
@@ -32,21 +32,38 @@ git branch -a --format='%(refname:short)' | head -30
 
 把建议的分支名给用户确认。未确认前不要执行任何创建动作。
 
-### 3. 创建 worktree
+### 3. 同步远端并创建 worktree
 
-确认后，创建到项目同级目录下：
+除非用户明确要求基于当前分支或本地未推送提交创建，否则**必须先抓取远端最新提交，再基于远端默认分支建树**（避免本地默认分支落后）：
 
 ```bash
-git worktree add ../<项目名>.worktrees/<分支名最后一层> -b <完整分支名>
+# 先拉取远端最新引用，并确认默认分支（例如 main / master）
+# 若 origin/HEAD 未设置导致命令报错，改用 git remote show origin 或 gh repo view --json defaultBranchRef --jq .defaultBranchRef.name
+git fetch --no-tags origin
+default_branch=$(git symbolic-ref --short refs/remotes/origin/HEAD | sed 's|^origin/||')
+```
+
+抓取后顺手检查本地默认分支是否落后于 `origin/${default_branch}`：
+
+- **可安全快进（无分叉、无本地独有提交）**：
+  - 当前就在默认分支且工作区干净：直接 `git merge --ff-only "origin/${default_branch}"`，并告知用户已快进到最新。
+  - 当前不在默认分支（且默认分支未被其他工作树检出）：直接 `git fetch --no-tags origin "${default_branch}:${default_branch}"` 无感快进本地默认分支引用。
+- **不可安全快进（工作区有未提交改动、默认分支已分叉/有独有提交，或被其他工作树占用）**：
+  - **绝不擅自 stash / reset / rebase**，直接提醒用户本地默认分支未同步及原因，并说明新建 worktree 仍会基于最新的 `origin/${default_branch}` 切出。
+
+确认基线后创建到项目同级目录：
+
+```bash
+git worktree add ../<项目名>.worktrees/<分支名最后一层> -b <完整分支名> "origin/${default_branch}"
 ```
 
 示例：
 
 ```bash
 # 三段式
-git worktree add ../my-app.worktrees/fix-toml -b fix/f-1354/fix-toml
+git worktree add ../my-app.worktrees/fix-toml -b fix/f-1354/fix-toml origin/main
 # 两段式
-git worktree add ../my-app.worktrees/add-login -b feat/add-login
+git worktree add ../my-app.worktrees/add-login -b feat/add-login origin/main
 ```
 
 - `<项目名>` 取当前仓库根目录名（`git rev-parse --show-toplevel` 的 basename）
@@ -88,7 +105,11 @@ command -v wt
 
 若用户确认使用 `wt`：
 
-- 使用 `wt switch --create <branch>`。
+- 先确保已 `git fetch --no-tags origin`（即使配置了 `pre-switch` 钩子，显式确认成本低且更稳），再显式基于远端默认分支创建（新分支名与默认分支不同时默认无 upstream tracking，首次推送需 `git push -u` 或配置 `push.autoSetupRemote = true`）：
+  ```bash
+  wt switch --create <branch> --base origin/<default_branch>
+  ```
+- 仅当用户明确要求基于当前分支或本地未推送提交时，才改用 `--base @` 或本地分支名并提前说明。
 - 首次使用前建议先参考 `reference/worktrunk.md` 进行配置对齐。
 
 通过 `wt` 创建后，Worktrunk 会自动执行 `post-start` 钩子处理依赖（如 `target/` 共享），无需用户手动构建。

@@ -1,6 +1,6 @@
 ---
 name: dbk-pr-inbox
-description: 盘点当前 GitHub 账号的评审待办：别人请我评审的开放 PR，以及我提交的开放 PR 上还需要我处理的评审意见。当用户问「谁在等我 review」「我的 PR 还有哪些评审意见没处理」「列一下评审待办」时使用。支持跨仓库或按组织、仓库查询。只列清单。评估指定 PR 的意见是否属实或值不值得修时用 dbk-pr-feedback。
+description: 盘点当前 GitHub 账号的评审待办：别人请我评审的开放 PR，以及我提交的开放 PR 上还需要我处理的评审意见。当用户问「谁在等我 review」「我的 PR 还有哪些评审意见没处理」「列一下评审待办」时使用。支持跨仓库或按组织、仓库查询。只列清单。评估指定 PR 的意见是否属实或值不值得修时用 `/skill:dbk-pr-feedback`。
 compatibility: 需要已安装并登录的 GitHub CLI（gh）。
 license: MIT
 metadata:
@@ -59,4 +59,4 @@ gh search prs --state open --author "$login" --limit 100 --json "$fields"
 
 按「别人等我评审」「我的 PR 待处理意见」分组。请求组每个 PR 列标题、链接、作者和请求来源。意见组按 PR 汇总待处理和待确认数量，并为每条意见附来源、摘要和直链。只在该组查全且无匹配项时报告「无待办」。
 
-需要核实某个 PR 的意见时，用 `dbk-pr-feedback`。
+需要核实某个 PR 的意见时，用 `/skill:dbk-pr-feedback`。

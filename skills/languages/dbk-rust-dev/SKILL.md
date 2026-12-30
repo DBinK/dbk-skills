@@ -1,6 +1,6 @@
 ---
 name: dbk-rust-dev
-description: 用户的 Rust 日常开发约定与工程实践。在 Rust/Cargo 项目里写代码、改依赖、做多仓库私有依赖本地快速联调（如用 `[patch]` 指向本地仓库或 worktree 路径）时使用，即使没有提到“规范”或“约定”。提交前与推送前的格式化/clippy/测试门禁走 `dbk-rust-gates`，不由本技能负责；非 Rust 项目不适用。
+description: 用户的 Rust 日常开发约定与工程实践。在 Rust/Cargo 项目里写代码、改依赖、做多仓库私有依赖本地快速联调（如用 `[patch]` 指向本地仓库或 worktree 路径）时使用，即使没有提到“规范”或“约定”。提交前与推送前的格式化/clippy/测试门禁走 `/skill:dbk-rust-gates`，不由本技能负责；非 Rust 项目不适用。
 license: MIT
 compatibility: 需要 cargo 工具链
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 # Rust 开发约定
 
-用户的 Rust 日常开发约定与工程实践。提交与推送前的格式化、clippy 和测试门禁见 `dbk-rust-gates`。
+用户的 Rust 日常开发约定与工程实践。提交与推送前的格式化、clippy 和测试门禁见 `/skill:dbk-rust-gates`。
 
 ## 通用编码与工程品味
 
@@ -43,4 +43,4 @@ crate_b = { path = "/path/to/local-repo/crates/crate_b" }
 4. **备选方案（需保持工作区 `Cargo.toml` 干净时）**：
    - 在咨询期一次性验证等不希望改动 `Cargo.toml` 的场景下，可将 `[patch]` 写入 `/tmp/<唯一名>.toml` 并通过 `cargo --config /tmp/<唯一名>.toml ...` 运行，验证完后还原 `Cargo.lock` 并清理临时文件。
 5. **收尾与防误提交**：
-   - 联调通过准备提交前，删除根 `Cargo.toml` 中的临时 `[patch]`，把依赖更新为正式的 `rev` / `tag` 并同步刷新 `Cargo.lock`（`dbk-rust-gates` 会在提交/推送前拦截残留的本地路径 `[patch]`）。
+   - 联调通过准备提交前，删除根 `Cargo.toml` 中的临时 `[patch]`，把依赖更新为正式的 `rev` / `tag` 并同步刷新 `Cargo.lock`（`/skill:dbk-rust-gates` 会在提交/推送前拦截残留的本地路径 `[patch]`）。

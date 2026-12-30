@@ -5,23 +5,23 @@ compatibility: 需要已安装并登录的 gh CLI 与 jq
 license: MIT
 metadata:
   author: DBinK
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # 提交 PR 评审意见（Reviewer 视角）
 
-作为 reviewer，在 `dbk-pr-feedback` 产出评估笔记并与 Agent 定夺完哪些意见需要反馈后，把保留的意见重新编号、按评估笔记的原格式发到目标 PR 的对应代码行（内联评论）。
+作为 reviewer，在 `/skill:dbk-pr-feedback` 产出评估笔记并与 Agent 定夺完哪些意见需要反馈后，把保留的意见重新编号、按评估笔记的原格式发到目标 PR 的对应代码行（内联评论）。
 
 ## 授权前提
 
 本技能**只在用户显式调用时执行**——用户点名 `dbk-pr-submit-review`，或明确要求把定夺好的评估意见发到 PR 内联评论上。调用即视为已授权向目标 GitHub PR 发送评审评论这一对外可见动作。
 
-不要在 `dbk-pr-feedback` 刚写完评估笔记、用户还没确认要发评论时自动进入本流程。
+不要在 `/skill:dbk-pr-feedback` 刚写完评估笔记、用户还没确认要发评论时自动进入本流程。
 
 不适用：
 
-- 还在核实、评估意见真伪与价值 → 走 `dbk-pr-feedback`
-- 作为 PR 作者修改自己的代码并回复 reviewer → 走 `dbk-pr-execute-reply` 或 `dbk-pr-commit-reply`
+- 还在核实、评估意见真伪与价值 → 走 `/skill:dbk-pr-feedback`
+- 作为 PR 作者修改自己的代码并回复 reviewer → 走 `/skill:dbk-pr-execute-reply` 或 `/skill:dbk-pr-commit-reply`
 - 创建、合并 PR 或排查 CI → 不走本技能
 
 ## 工作流
@@ -33,7 +33,7 @@ metadata:
    - 若用户刚在对话里口头调整了某几条的结论（如“第 2 条不修/不发，第 3 条改成……”）但尚未写回笔记，**先把最终定夺结论同步回评估笔记文件**，保持笔记与即将发出的内容一致。
 2. **确认目标 PR**：
    - 从对话上下文、笔记文件名（`<PR编号>-...`）或用户指令中获取目标 `{owner}/{repo}` 与 `{pr_number}`。
-   - 若未指定，查询当前分支关联的 PR（`gh pr view --json number,url,headRefOid`）。无法确定目标 PR 时停下来询问用户。
+   - 若未指定，查询当前分支关联的 PR（`gh pr view --json number,url,baseRefOid,headRefOid`）。无法确定目标 PR 时停下来询问用户。
 
 ### 2. 筛选条目与重新编号
 
@@ -66,12 +66,14 @@ metadata:
 GitHub 内联评论要求 `path` 和 `line` 落在目标 PR 的 diff 范围内：
 
 1. 获取目标 PR 的最新 `head_sha` 与变更文件 diff：
-   ```bash
-   gh api repos/{owner}/{repo}/pulls/{pr_number} --jq '.head.sha'
-   gh pr diff {pr_number} --repo {owner}/{repo}
-   ```
+   - **优先复用本地仓库/工作树**：若当前目录或 `git worktree list` 中已有目标 PR 分支且已同步到最新 `head_sha`（同时具备 `baseRefOid`），直接用本地 `git diff "$baseRefOid"..."$headRefOid"` 核对行号坐标（避免反复拉取大 PR diff）。
+   - **无本地仓库或未同步时回退 `gh`**：
+     ```bash
+     gh api repos/{owner}/{repo}/pulls/{pr_number} --jq '.head.sha'
+     gh pr diff {pr_number} --repo {owner}/{repo}
+     ```
 2. 逐条核对笔记中记录的 `<path>` 与 `<line>` 是否存在于该 PR 当前 `head` 的文件及 diff hunk 中（默认 `side: "RIGHT"`，指向新增/修改后的代码行）。
-3. 若某条意见指向的行不在 diff hunk 内，或屬於跨文件/整体架构意见无法挂在具体 diff 行上：
+3. 若某条意见指向的行不在 diff hunk 内，或属于跨文件/整体架构意见无法挂在具体 diff 行上：
    - 优先尝试挂在同文件最相关的变更行上；
    - 若确实没有关联的变更行，将其放入本次 Review 的顶层总评（`body`）中，切勿直接丢弃。
 

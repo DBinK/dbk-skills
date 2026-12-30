@@ -13,7 +13,7 @@ metadata:
 
 ## 1. 确定比较范围
 
-- 加载 `dbk-agent-rules`。以当前工作树为目标。默认用 `HEAD` 作比较基线，覆盖暂存、未暂存和未跟踪改动。
+- 加载 `/skill:dbk-agent-rules`。以当前工作树为目标。默认用 `HEAD` 作比较基线，覆盖暂存、未暂存和未跟踪改动。
 - 如果用户指定比较基线，接受任何能解析为提交的本地 Git 引用，例如分支、标签、提交 SHA 或 `HEAD~3`。以指定提交直接对比当前工作树，范围可以包含已提交改动。只有用户要求按共同祖先比较时，才用 `git merge-base` 求基线。
 - 用 `git rev-parse --verify --end-of-options "${baseline:-HEAD}^{commit}"` 解析基线并记录完整 SHA。解析失败就报告原因，不回退到其他基线。
 - 用 `git diff "$base" --` 看净改动，用 `git status --short --untracked-files=all` 找未跟踪文件和索引状态。有暂存改动时，分开看 `git diff --cached --` 和 `git diff --`，避免漏掉在工作树合计后相互抵消的改动。读取需求范围内的新文件内容。三类改动均为空且没有已提交差异时，报告无改动。

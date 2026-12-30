@@ -87,22 +87,22 @@ metadata:
 
 本技能加载后，若任务命中下列场景，继续加载对应技能再行动：
 
-| 场景                                           | 技能                    |
-| ---------------------------------------------- | ----------------------- |
-| 纯咨询/方案讨论/只读讨论锁                     | `dbk-ask`               |
-| 输入 /dbk-boost 斜杠命令                       | `dbk-boost`             |
-| 编写、重构或精简技术文档/方案                  | `dbk-tech-doc`          |
-| 创建、修改、迭代 skill                         | `dbk-skill-dev`         |
-| 写/改 Python 代码                              | `dbk-python-style`      |
-| 写/改 Rust 代码、多仓本地 `[patch]` 联调       | `dbk-rust-dev`          |
-| Rust 项目里要 commit/push                      | `dbk-rust-gates`        |
-| 创建 worktree、开分支并行开发                  | `dbk-git-worktree`      |
-| 同步上游主分支、合并冲突                       | `dbk-upstream-conflict` |
-| 盘点待我评审的 PR 和我提交的 PR 上待处理的意见 | `dbk-pr-inbox`          |
-| 评估 PR 或上下文中的评审意见                   | `dbk-pr-feedback`       |
-| 执行评审修复并提交回复（显式）                 | `dbk-pr-execute-reply`  |
-| 提交已改好的评审修复并回复（显式）             | `dbk-pr-commit-reply`   |
-| 将评估笔记发为 PR 内联评论（显式）             | `dbk-pr-submit-review`  |
+| 场景                                           | 技能                           |
+| ---------------------------------------------- | ------------------------------ |
+| 纯咨询/方案讨论/只读讨论锁                     | `/skill:dbk-ask`               |
+| 输入 /dbk-boost 斜杠命令                       | `/skill:dbk-boost`             |
+| 编写、重构或精简技术文档/方案                  | `/skill:dbk-tech-doc`          |
+| 创建、修改、迭代 skill                         | `/skill:dbk-skill-dev`         |
+| 写/改 Python 代码                              | `/skill:dbk-python-style`      |
+| 写/改 Rust 代码、多仓本地 `[patch]` 联调       | `/skill:dbk-rust-dev`          |
+| Rust 项目里要 commit/push                      | `/skill:dbk-rust-gates`        |
+| 创建 worktree、开分支并行开发                  | `/skill:dbk-git-worktree`      |
+| 同步上游主分支、合并冲突                       | `/skill:dbk-upstream-conflict` |
+| 盘点待我评审的 PR 和我提交的 PR 上待处理的意见 | `/skill:dbk-pr-inbox`          |
+| 评估 PR 或上下文中的评审意见                   | `/skill:dbk-pr-feedback`       |
+| 执行评审修复并提交回复（显式）                 | `/skill:dbk-pr-execute-reply`  |
+| 提交已改好的评审修复并回复（显式）             | `/skill:dbk-pr-commit-reply`   |
+| 将评估笔记发为 PR 内联评论（显式）             | `/skill:dbk-pr-submit-review`  |
 
 ## 全局启用（可选）
 

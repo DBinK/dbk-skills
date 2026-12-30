@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要网络访问 agentskills.io；评测脚本需 Python 3.10+（推荐 uv），触发实测以 pi CLI 为例、行为质量对照实测以 omp CLI 为例；校验可用 `uvx --from skills-ref agentskills`（也可本地安装）
 metadata:
   author: DBinK
-  version: "0.4.1"
+  version: "0.5.0"
 ---
 
 # Skill Dev
@@ -25,6 +25,7 @@ Agent Skill 的全生命周期开发：创建、修改、迭代、评估与打�
   - 每条规则只在一处主述，其他位置用指针引用；多条件归类优先写成自上而下、命中即停的互斥决策表。
   - 涉及数值阈值或参数时，以实测结果定值。
 - **版本号更新**：`metadata.version` 使用 semver。首次引入设为 `0.1.0`；影响 agent 行为的内容变更（description、规则、compatibility 等）bump minor（如 `0.1.0` → `0.2.0`）；纯格式/无行为变化 bump patch（如 `0.1.0` → `0.1.1`）。是否 bump 由用户决定，不强制。
+- **跨技能引用格式**：正文中提到其他技能时统一写成行内代码 `/skill:<skill-name>`（例如 `/skill:dbk-pr-feedback`），不写裸名。
 - **`evals/trigger-queries.json` 与 `evals/bench.json` 是可选产物**：不要因为"在做技能开发"就自动创建它们，也不要把创建它们当成开发流程的必做项。目标仓库没有时不要主动补建；仅在需要验证触发率、或做行为质量对照回归时按需创建与运行。
 
 ## 核心原则：llms.txt 是唯一事实标准

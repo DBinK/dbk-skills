@@ -1,11 +1,11 @@
 ---
 name: dbk-pr-feedback
-description: 评估外部或上下文中的代码评审反馈(review comments / review 意见)：逐条核实每条意见是否属实、值不值得修、修复思路是什么，写入 notes/review/ 评估笔记并给出绝对路径，与用户定夺处理方式。支持任意来源的评审意见：默认检查当前分支对应 PR 上未处理的意见；也支持用户指定其他 PR（编号或链接），或直接评估对话上下文中粘贴、转发、其他 Agent 产出的 review 意见（即使未提及 PR）。当用户让你看、评估、处理评审意见（如"看下 PR 的意见""还有哪些 review 没处理""评估一下这几条 review 意见写到评估笔记里"），让你判断某条意见说得对不对、属实吗，提到 reviewer、CodeRabbit 或其他 Agent 留下的评审意见，或给出 PR 链接时使用。只做到产出并定夺评估笔记为止，改代码、提交推送、回复评论或作为 reviewer 发内联评论走后续技能；对本地未提交改动从零做一般 code review、自查代码质量、创建或合并 PR、排查 CI 失败等任务不适用，勿触发本技能。
+description: 评估外部或上下文中的代码评审反馈(review comments / review 意见)：逐条核实每条意见是否属实、值不值得修、修复思路是什么，写入 notes/review/ 评估笔记并给出绝对路径，与用户定夺处理方式。支持任意来源的评审意见：默认检查当前分支对应 PR 上未处理的意见；也支持用户指定其他 PR（编号或链接），或直接评估对话上下文中粘贴、转发、其他 Agent 产出的 review 意见（即使未提及 PR）。当用户让你看、评估、处理评审意见（如"看下 PR 的意见""还有哪些 review 没处理""评估一下这几条 review 意见写到评估笔记里"），让你判断某条意见说得对不对、属实吗，提到 reviewer、CodeRabbit 或其他 Agent 留下的评审意见，或给出 PR 链接并要求看/评估已有评审意见时使用。只做到产出并定夺评估笔记为止，改代码、提交推送、回复评论或作为 reviewer 发内联评论走后续技能；对本地未提交改动从零做一般 code review、自查代码质量、创建或合并 PR、排查 CI 失败等任务不适用，勿触发本技能。
 compatibility: 需要已安装并登录 gh CLI（拉取 GitHub PR 意见时）
 license: MIT
 metadata:
   author: DBinK
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # 评审意见评估
@@ -25,7 +25,7 @@ metadata:
 3. **默认：当前分支关联的 PR**
    - 用户未指定具体意见或 PR 时，默认查询当前分支对应的 PR：
      ```bash
-     gh pr view --json number,url,headRefName,headRefOid,baseRefName
+     gh pr view --json number,url,headRefName,headRefOid,baseRefName,baseRefOid
      ```
    - 若当前分支没有关联 PR，且上下文中也无待评估意见，向用户询问要处理的 PR 编号/链接或具体意见内容。
 
@@ -66,17 +66,19 @@ gh api repos/{owner}/{repo}/issues/{pr_number}/comments
 
 ### 2. 定位并同步目标代码（确保看到最新工作）
 
-核实意见前必须确保读取的是**目标 PR（或目标分支）的最新代码**，切勿直接拿本地未同步的旧代码或无关分支去核对。按以下顺序定位与同步：
+核实意见前必须确保读取的是**目标 PR（或目标分支）的最新代码**，切勿直接拿本地未同步的旧代码或无关分支去核对。原则：**`gh` 仅用于拉取 PR 元数据与评论，代码阅读与 diff 优先走本地仓库/工作树**。按以下顺序定位与同步：
 
 1. **当前工作区正好是目标 PR 分支**：
-   - 先 `git fetch` 检查本地 `HEAD` 是否落后于远端最新提交（`headRefOid`）。
-   - 若落后于远端，先检查 `git status --porcelain`：工作区干净时执行 `git pull --ff-only`（或 `git merge`）拉取最新代码；若有未提交改动无法直接拉取，先告知用户或直接读取 `origin/<headRefName>` 的内容，绝不擅自 reset/stash 抹掉本地改动。
+   - 先 `git fetch origin`（若为 fork PR 或需确保拿到最新头提交，执行 `git fetch --no-tags origin "refs/pull/<pr_number>/head"`）检查本地 `HEAD` 是否落后于远端最新提交（`headRefOid`）。
+   - 若落后于远端，先检查 `git status --porcelain`：
+     - 工作区干净时执行 `git pull --ff-only`（无 upstream tracking 分支时回退 `git merge --ff-only FETCH_HEAD`）拉取最新代码；
+     - 若有未提交改动或因强推/变基无法快进，**绝不擅自 reset/stash 抹掉本地改动**，先告知用户或直接读取 `FETCH_HEAD` / `origin/<headRefName>` 的内容。
 2. **当前工作区不是目标分支 → 查找已有 Worktree**：
    - 运行 `git worktree list` 检查本地是否已有检出该分支的工作树（含 `.worktrees/` 下的目录）。
-   - 若找到对应 worktree，在该 worktree 中确认工作区干净后拉取最新代码（`git -C <worktree_path> pull --ff-only`），直接读取该目录下的文件进行核实。
+   - 若找到对应 worktree，先执行 `git -C <worktree_path> fetch origin`（必要时补拉 `refs/pull/<pr_number>/head`），确认该 worktree 工作区干净后再执行 `git -C <worktree_path> pull --ff-only`（无 upstream 时回退 `git -C <worktree_path> merge --ff-only FETCH_HEAD`），**直接读取该目录下的文件与 `git diff` 进行核实**。
 3. **本地同仓库但无对应 Worktree**：
-   - 先 `git fetch origin pull/<pr_number>/head` 将 PR 最新提交拉到本地对象库。
-   - 轻量核实可结合 `gh pr diff <pr_number>` 与 `git show FETCH_HEAD:<path>`查看；需要跨多文件检索时，可在临时目录建立只读工作树（如 `git worktree add --detach /tmp/pr-review-<pr_number> FETCH_HEAD`）或浅克隆。
+   - 先 `git fetch origin "refs/pull/<pr_number>/head"`（以及基线分支 `origin <baseRefName>`）将 PR 最新提交拉到本地对象库。
+   - 轻量核实可结合 `git diff "$baseRefOid"..."$headRefOid"` 与 `git show FETCH_HEAD:<path>` 查看；需要跨多文件检索时，可在临时目录建立只读工作树（如 `git worktree add --detach /tmp/pr-review-<pr_number> FETCH_HEAD`）或浅克隆。
 4. **跨仓库 PR（本地无该仓库）**：
    - 轻量核实用 `gh pr diff` 与 `gh api repos/{owner}/{repo}/contents/<path>?ref=<head_sha>` 在线读取；复杂项目可用 `git clone --depth=1` 浅克隆目标分支到 `/tmp/pr-review-<repo>-<pr_number>` 后核实。
 
@@ -144,8 +146,8 @@ gh api repos/{owner}/{repo}/issues/{pr_number}/comments
 
 汇报完评估结论与笔记的绝对路径（或按用户意见更新完笔记）后，主动提示用户选择下一步：
 
-- **作为 PR 作者（要改代码并回复评审）**：询问是否调用 `dbk-pr-execute-reply`，按定夺好的方案改代码、分段提交、推送到 PR 并逐条回复评审意见。
-- **作为 Reviewer（要把意见发给提 PR 的人）**：询问是否调用 `dbk-pr-submit-review`，把定夺后需要反馈的意见（重新编号并保留 `## <序号>. <摘要>` 及下方小节的原格式）发到对应 PR 的内联评论上。
+- **作为 PR 作者（要改代码并回复评审）**：询问是否调用 `/skill:dbk-pr-execute-reply`，按定夺好的方案改代码、分段提交、推送到 PR 并逐条回复评审意见。
+- **作为 Reviewer（要把意见发给提 PR 的人）**：询问是否调用 `/skill:dbk-pr-submit-review`，把定夺后需要反馈的意见（重新编号并保留 `## <序号>. <摘要>` 及下方小节的原格式）发到对应 PR 的内联评论上。
 
 两个后续技能均须等用户明确下达执行指令或显式调用后再启动。
 

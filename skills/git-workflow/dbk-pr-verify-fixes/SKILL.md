@@ -5,7 +5,7 @@ compatibility: 需要已登录 gh CLI（拉取当前用户与 PR 评论/提交�
 license: MIT
 metadata:
   author: DBinK
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # 核对评审意见修复情况
@@ -28,14 +28,18 @@ metadata:
   3. 拉取该 PR 的 `reviewThreads`（内联意见）与顶层 `reviews` / `issues/{pr}/comments`，筛选**作者等于当前登录名**且尚未解决（`isResolved == false`）的评论（若用户要求复核全部，则包含已 resolve 线程）。
 - **显式指定时**：仅当用户在指令中明确给出本地 `notes/review/*.md` 路径或粘贴意见文本时，改为按指定内容核对。
 - **代码基线**：优先使用用户指定的 commit / range（如 `<old_sha>..<new_sha>`）；未指定时使用目标 PR 最新提交（或当前分支 `HEAD`）。
-### 2. 逐条核实
+### 2. 定位并同步目标代码
+
+`gh` 仅用于拉取当前用户与 PR 元数据/评论，**代码阅读与 diff 优先走本地仓库或已有工作树**。具体定位与同步顺序遵循 `/skill:dbk-pr-feedback` 第 2 节（同仓库复用本仓、无 upstream 时单独 `fetch refs/pull/<pr_number>/head` 再 `merge --ff-only FETCH_HEAD`，脏工作区或分叉不 reset/stash）。
+
+### 3. 逐条核实
 
 对每条待核对意见：
 1. 定位原意见指向的文件、符号或行为约束。
 2. 查看对应代码当前实现及相关变更 diff，判断根因是否已消除、边界情况是否覆盖、直接调用方/测试是否同步更新。
 3. 若出现新问题或修复只覆盖了部分路径，标为 `部分修` 并指出剩余缺口。
 
-### 3. 输出核对结果
+### 4. 输出核对结果
 
 使用统一表格输出结果，先给汇总统计，再列明细：
 
