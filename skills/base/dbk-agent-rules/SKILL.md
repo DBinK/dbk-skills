@@ -4,7 +4,7 @@ description: 用户与 Agent 协作的指导规则，适用于一切工作场景
 license: MIT
 metadata:
   author: DBinK
-  version: "0.10.0"
+  version: "0.11.0"
 ---
 
 # Agent 协作准则
@@ -70,7 +70,7 @@ metadata:
 
 - **读文件**：Agent 自带的文件读取工具优先（一般带行号、可按行范围分段）。没有这类工具时才用命令行，并限定行数，不要把整个文件灌进上下文。
 - **禁止用 shell 命令原地改写项目文件**：`sed -i`、`sd` 带文件参数、`perl -pi`、`awk`/`python -c` 回写、`tee`、`dd` 都不用来改仓库里的源码与配置。改文件统一走编辑工具，它先读后写、要求匹配唯一，操作可追溯。
-- **缺失工具的安装顺序**：homebrew > cargo binstall > 官方安装脚本 > apt > cargo install。都不可行就放弃安装并改用传统命令。
+- **工具安装与预编译优先**：本机补装缺失工具按 `homebrew > cargo binstall > 官方安装脚本 > apt > cargo install` 顺序，均不可行则改用传统命令。无论本机执行、命令推荐还是编写文档/Skill 安装指引，安装 Rust CLI / Cargo 工具默认优先用 `cargo binstall`（非交互加 `-y`），仅在无预编译产物或需自定义 `--features` / `--path` 源码编译时回退到 `cargo install`。
 
 ## 数据安全
 

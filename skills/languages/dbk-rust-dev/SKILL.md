@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 cargo 工具链
 metadata:
   author: DBinK
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Rust 开发约定
@@ -21,6 +21,7 @@ metadata:
   - **复用依赖图，避免外部命令替代**：新增依赖前先确认现有依赖图是否可通过开启小 feature 满足，避免引入功能重叠的同类库；不靠调用外部系统命令来替代成熟的 Rust crate。
 - **错误处理与落盘安全**：应用/内部传播可用 `anyhow`，库 crate 或出口层收敛为语义清晰的显式错误类型（如 `thiserror`），生产路径避免裸 `unwrap()` / `expect()`；持久化落盘优先使用临时文件与原子替换，避免直接覆盖写穿。
 - **中文注释与契约**：模块头（`//!`）和核心/对外项（`///`）用简练中文写清设计意图、边界条件和调用方契约；行内注释只解释“为什么”，不复述代码“做了什么”。
+- **Cargo 工具预编译直装**：安装或推荐 Cargo 子命令与 Rust CLI 时默认使用 `cargo binstall`（非交互加 `-y`），仅在无预编译产物或需自定义 `--features` / `--path` 源码编译时回退 `cargo install`（全局工具安装顺序见 `/skill:dbk-agent-rules`）。
 
 ## 多仓库私有依赖本地快速联调
 

@@ -10,6 +10,11 @@
 
 - 新增 `dbk-deslop`（`languages/` 分类，仅手动触发）：集成 `deslop-please` 架构静态检查，覆盖环境检测与运行范围、9 类 lint 的第一性原理整体修复原则、Mermaid 前后结构对比图与存量债务分流，默认只读出方案。
 
+### Changed
+
+- `dbk-agent-rules` 更新至 `0.11.0`：在「工具使用」中将「缺失工具的安装顺序」扩展为「工具安装与预编译优先」，明确本机执行、命令推荐与文档/Skill 编写涉及 Rust CLI / Cargo 工具时默认优先使用 `cargo binstall`，仅无预编译产物或需自定义 `--features` / `--path` 时回退 `cargo install`。
+- `dbk-rust-dev` 更新至 `0.3.0`：在「通用编码与工程品味」中新增「Cargo 工具预编译直装」约定，明确安装或推荐 Cargo 子命令与 Rust CLI 默认使用 `cargo binstall` 并引用 `/skill:dbk-agent-rules`。
+
 ## 2026-12-30
 
 ### Changed
