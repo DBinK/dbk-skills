@@ -4,6 +4,12 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，条目按日期组织（个人项目，暂不采用版本号）。
 
+## 2027-01-02
+
+### Added
+
+- 新增 `dbk-deslop`（`languages/` 分类，仅手动触发）：集成 `deslop-please` 架构静态检查，覆盖环境检测与运行范围、9 类 lint 的第一性原理整体修复原则、Mermaid 前后结构对比图与存量债务分流，默认只读出方案。
+
 ## 2026-12-30
 
 ### Changed

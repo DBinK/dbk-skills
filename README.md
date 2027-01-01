@@ -43,6 +43,7 @@
 | `languages/`    | [`dbk-python-style`](skills/languages/dbk-python-style/)              | Python 约定：uv、3.10+ 基线、类型注解风格、pathlib、rich/loguru                                                              |
 |                 | [`dbk-rust-dev`](skills/languages/dbk-rust-dev/)                      | Rust 开发约定：多仓库私有依赖本地 `[patch]` 快速联调、URL/多 crate 覆盖与收尾                                                |
 |                 | [`dbk-rust-gates`](skills/languages/dbk-rust-gates/)                  | Rust 门禁：防误提交本地 `[patch]`，commit 前 fmt + clippy --fix，push 前最小受影响 test，影响不明时扩大范围                  |
+|                 | [`dbk-deslop`](skills/languages/dbk-deslop/)                          | 架构去臃肿（仅手动触发）：运行 `deslop-please` 检查深模块/窄接口坏味道，从第一性原理给出整体重构方案与 Mermaid 结构对比图 |
 | `git-workflow/` | [`dbk-git-worktree`](skills/git-workflow/dbk-git-worktree/)           | worktree 创建流程：分支名建议 → 确认 → `.worktrees/` 落位                                                                    |
 |                 | [`dbk-upstream-conflict`](skills/git-workflow/dbk-upstream-conflict/) | 上游合并：主动拉取上游主分支合并到当前分支。冲突处理保留本分支功能、Cargo.lock 重建                                          |
 |                 | [`dbk-pr-inbox`](skills/git-workflow/dbk-pr-inbox/)                   | 盘点待我评审的 PR 和我提交的 PR 上待处理的意见，附直达链接                                                                   |

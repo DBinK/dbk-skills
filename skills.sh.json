@@ -10,7 +10,7 @@
     {
       "title": "Languages",
       "description": "语言栈开发约定与提交/推送前质量门禁。",
-      "skills": ["dbk-python-style", "dbk-rust-dev", "dbk-rust-gates"]
+      "skills": ["dbk-python-style", "dbk-rust-dev", "dbk-rust-gates", "dbk-deslop"]
     },
     {
       "title": "Git Workflow",
